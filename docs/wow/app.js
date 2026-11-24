@@ -1334,17 +1334,27 @@
     syncCurrentQueueIfNeeded();
     applyFilter();
   };
+  let filterTouchStart = null;
+  let suppressFilterClickUntil = 0;
+  els.filterRow.addEventListener('touchstart', (event) => {
+    const touch = event.touches[0];
+    filterTouchStart = touch ? { x: touch.clientX, y: touch.clientY } : null;
+  }, { passive: true });
+  els.filterRow.addEventListener('touchend', (event) => {
+    const touch = event.changedTouches[0];
+    if (!filterTouchStart || !touch) return;
+    const moved = Math.hypot(touch.clientX - filterTouchStart.x, touch.clientY - filterTouchStart.y);
+    // Let the browser perform native horizontal scrolling. Only suppress the
+    // synthetic click after a real swipe so it does not select the wrong chip.
+    if (moved > 8) suppressFilterClickUntil = Date.now() + 350;
+    filterTouchStart = null;
+  }, { passive: true });
   els.filterRow.addEventListener('click', (event) => {
+    if (Date.now() < suppressFilterClickUntil) return;
     const chip = event.target.closest('.filter-chip');
     if (!chip) return;
     selectFilterChip(chip);
   });
-  els.filterRow.addEventListener('touchend', (event) => {
-    const chip = event.target.closest('.filter-chip');
-    if (!chip) return;
-    event.preventDefault();
-    selectFilterChip(chip);
-  }, { passive: false });
 
   els.progressSlider.addEventListener('input', () => {
     const duration = Number.isFinite(audio.duration) ? audio.duration : (currentSong()?.duration || 0);

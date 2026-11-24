@@ -2378,13 +2378,22 @@ input[type="range"]::-moz-range-thumb {
 /* Let vertical swipes that start on sticky layers continue scrolling the page. */
 @media (max-width: 860px) {
   .topbar,
-  .hero,
-  .library-head {
+  .hero {
     touch-action: pan-y;
+  }
+
+  /* The filter row lives inside .library-head. A pan-y restriction on this
+     ancestor intersects with the child and blocks horizontal chip scrolling. */
+  .library-head {
+    touch-action: auto;
   }
 
   .filter-row {
     touch-action: pan-x pan-y;
+  }
+
+  .filter-chip {
+    flex: 0 0 auto;
   }
 }
 
