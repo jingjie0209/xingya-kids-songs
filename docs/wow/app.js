@@ -1469,13 +1469,6 @@
       pause: () => audio.pause(),
       previoustrack: previousTrack,
       nexttrack: () => nextTrack({ silent: true }),
-      seekbackward: (details) => {
-        audio.currentTime = Math.max(0, audio.currentTime - (details.seekOffset || 10));
-      },
-      seekforward: (details) => {
-        const duration = Number.isFinite(audio.duration) ? audio.duration : currentSong()?.duration || 0;
-        audio.currentTime = Math.min(duration, audio.currentTime + (details.seekOffset || 10));
-      },
       seekto: (details) => {
         if (details.fastSeek && 'fastSeek' in audio) audio.fastSeek(details.seekTime);
         else if (Number.isFinite(details.seekTime)) audio.currentTime = details.seekTime;
@@ -1486,6 +1479,16 @@
         navigator.mediaSession.setActionHandler(action, handler);
       } catch (error) {
         // Individual actions are optional across browsers.
+      }
+    });
+    // Some mobile browsers keep stale seek handlers unless they are cleared
+    // explicitly. This makes lock-screen controls show track switching instead
+    // of the former 15-second seek buttons.
+    ['seekbackward', 'seekforward'].forEach((action) => {
+      try {
+        navigator.mediaSession.setActionHandler(action, null);
+      } catch (error) {
+        // Clearing is optional when the action is unavailable.
       }
     });
   }
