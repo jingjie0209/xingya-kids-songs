@@ -2382,18 +2382,28 @@ input[type="range"]::-moz-range-thumb {
     touch-action: pan-y;
   }
 
-  /* The filter row lives inside .library-head. A pan-y restriction on this
-     ancestor intersects with the child and blocks horizontal chip scrolling. */
+  /* Keep the nested sticky header neutral so the chip row owns its gesture. */
   .library-head {
     touch-action: auto;
   }
 
   .filter-row {
     touch-action: pan-x pan-y;
+    overscroll-behavior-x: contain;
   }
 
   .filter-chip {
     flex: 0 0 auto;
+  }
+
+  /* Fixed navigation must not participate in the chip row's horizontal
+     scroll gesture while a swipe is in progress. */
+  .bottom-tabs,
+  .player-dock,
+  .floating-player,
+  .toast {
+    touch-action: manipulation;
+    overscroll-behavior: contain;
   }
 }
 
