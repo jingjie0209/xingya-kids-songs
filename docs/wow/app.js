@@ -214,6 +214,8 @@
   let favoriteSongIds = normalizeFavoriteIds(readJSON(STORAGE.favorites, []));
   let playbackQueueIds = null;
   let playbackQueueKind = null;
+  let activeCheckinWeek = null;
+  let checkinWeekLoop = false;
   let playCounts = normalizeCounts(readJSON(STORAGE.counts, readJSON('xingya-play-counts-v1', {})));
   let daily = normalizeDaily(readJSON(STORAGE.daily, readJSON('xingya-daily-stats-v1', null)));
   let savedCurrentSong = storedValue(STORAGE.current, 'xingya-current-song-v1');
@@ -236,6 +238,28 @@
   let toastTimer = null;
   let shuffleQueue = [];
   let shuffleHistory = [];
+
+  function checkinWeekSongs(weekNumber) {
+    const week = checkinPlanWeeks.find((item) => item.week === Number(weekNumber));
+    if (!week) return [];
+    return week.songs.map((entry) => songById.get(entry.songId)).filter(Boolean);
+  }
+
+  function updateWeekPlayButtons() {
+    document.querySelectorAll('[data-play-week]').forEach((button) => {
+      const weekNumber = Number(button.dataset.playWeek);
+      const active = checkinWeekLoop && activeCheckinWeek === weekNumber;
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-pressed', String(active));
+      const label = active ? '停止本周循环' : `循环播放第 ${weekNumber} 周`;
+      button.setAttribute('aria-label', label);
+      button.title = label;
+      const text = button.querySelector('span');
+      if (text) text.textContent = active ? '停止循环' : '播放本周';
+      const use = button.querySelector('use');
+      if (use) use.setAttribute('href', active ? '#icon-pause' : '#icon-play');
+    });
+  }
 
   function checkinQueueSongs() {
     const seen = new Set();
@@ -796,6 +820,8 @@
         setPlayerExpanded(true);
         if (id === currentSongId) togglePlayback();
         else {
+          checkinWeekLoop = false;
+          activeCheckinWeek = null;
           if (activeTab === 'songs' && songView === 'checkin') {
             playbackQueueIds = checkinQueueSongs().map((song) => song.id);
             playbackQueueKind = 'checkin';
@@ -917,6 +943,9 @@
               <strong>${week.theme}</strong>
               <small>${week.songs.length} 首计划歌曲</small>
             </div>
+            <button class="checkin-week-play" type="button" data-play-week="${week.week}" aria-label="循环播放第 ${week.week} 周" title="循环播放第 ${week.week} 周">
+              <svg><use href="#icon-play"></use></svg><span>播放本周</span>
+            </button>
           </header>
           <div class="song-list">${rows}</div>
         </section>`;
@@ -924,9 +953,16 @@
     els.playlistGroups.innerHTML = groups;
     bindSongRows();
     updateSongRows();
+    els.playlistGroups.querySelectorAll('[data-play-week]').forEach((button) => {
+      button.addEventListener('click', (event) => {
+        event.stopPropagation();
+        toggleCheckinWeek(Number(button.dataset.playWeek));
+      });
+    });
     updateCountsUI();
     updateFavoritesUI();
     updatePlaybackButtons();
+    updateWeekPlayButtons();
   }
 
   function renderSongsView() {
@@ -1239,6 +1275,8 @@
   }
 
   function playFavorites() {
+    checkinWeekLoop = false;
+    activeCheckinWeek = null;
     const favorites = nurserySongs().filter((song) => favoriteSongIds.has(song.id));
     if (!favorites.length) {
       showToast('还没有收藏儿歌，点击歌曲右侧的星星添加');
@@ -1276,6 +1314,8 @@
     }
     const queue = playbackSongs();
     if (!queue.length) return;
+    checkinWeekLoop = false;
+    activeCheckinWeek = null;
     flushPlayTime();
     if (mode === 'shuffle') {
       const previousId = currentSongId;
@@ -1328,6 +1368,32 @@
     }
     loadSong(previousId, { autoplay: true });
     showToast(`上一曲 · ${songById.get(previousId)?.zh || ''}`);
+  }
+
+  function toggleCheckinWeek(weekNumber) {
+    const week = checkinPlanWeeks.find((item) => item.week === weekNumber);
+    if (!week) return;
+    if (checkinWeekLoop && activeCheckinWeek === weekNumber) {
+      checkinWeekLoop = false;
+      activeCheckinWeek = null;
+      flushPlayTime();
+      audio.pause();
+      updateWeekPlayButtons();
+      showToast(`已停止第 ${weekNumber} 周循环`);
+      return;
+    }
+    const queue = checkinWeekSongs(weekNumber);
+    if (!queue.length) return;
+    playbackQueueIds = queue.map((song) => song.id);
+    playbackQueueKind = 'checkin-week';
+    activeCheckinWeek = weekNumber;
+    checkinWeekLoop = true;
+    shuffleQueue = [];
+    shuffleHistory = [];
+    flushPlayTime();
+    loadSong(queue[0].id, { autoplay: true, restart: true });
+    updateWeekPlayButtons();
+    showToast(`第 ${weekNumber} 周 · 循环播放 ${queue.length} 首`);
   }
 
   function cycleMode() {
@@ -1407,6 +1473,11 @@
       audio.currentTime = 0;
       beginPlaySession();
       audio.play().catch(() => updatePlaybackButtons());
+    } else if (checkinWeekLoop && playbackQueueKind === 'checkin-week') {
+      const queue = playbackSongs();
+      const index = currentIndex();
+      const nextId = queue[index < 0 ? 0 : (index + 1) % queue.length]?.id;
+      if (nextId) loadSong(nextId, { autoplay: true });
     } else {
       nextTrack({ silent: true });
     }
@@ -1436,8 +1507,11 @@
     songView = button.dataset.songView;
     playbackQueueIds = null;
     playbackQueueKind = null;
+    checkinWeekLoop = false;
+    activeCheckinWeek = null;
     shuffleQueue = [];
     shuffleHistory = [];
+    updateWeekPlayButtons();
     if (songView === 'all') activeFilter = 'all';
     renderSongsView();
     updatePlaybackButtons();

@@ -711,7 +711,44 @@ svg {
 .checkin-week-copy {
   display: grid;
   min-width: 0;
+  flex: 1 1 auto;
   gap: 2px;
+}
+
+.checkin-week-play {
+  display: inline-flex;
+  min-height: 34px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 12px;
+  border: 1px solid rgba(223, 111, 79, .2);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .78);
+  color: #b65b5b;
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 720;
+  white-space: nowrap;
+  transition: background .18s ease, color .18s ease, transform .18s ease;
+}
+
+.checkin-week-play:hover,
+.checkin-week-play.is-active {
+  background: #e88065;
+  color: #fff;
+}
+
+.checkin-week-play:active {
+  transform: scale(.96);
+}
+
+.checkin-week-play svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+  stroke: none;
 }
 
 .checkin-week-copy strong {
@@ -2190,8 +2227,9 @@ input[type="range"]::-moz-range-thumb {
   .song-view-tabs { width: 100%; gap: 4px; padding: 4px; }
   .song-view-tab { min-height: 36px; flex: 1 1 0; justify-content: center; padding-inline: 8px; font-size: 11px; }
   .song-view-tab small { font-size: 8px; }
-  .checkin-week-head { padding: 12px 13px; }
+  .checkin-week-head { gap: 8px; padding: 12px 13px; }
   .checkin-week-copy strong { font-size: 12px; }
+  .checkin-week-play { min-height: 30px; padding-inline: 9px; font-size: 9px; }
   .filter-row { margin-inline: 0; padding-inline: 0; gap: 5px; }
   .filter-chip { min-height: 33px; padding-inline: 11px; font-size: 10px; }
   .resource-grid { grid-template-columns: 1fr; gap: 10px; }
