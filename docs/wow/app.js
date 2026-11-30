@@ -21,7 +21,7 @@
   ];
   const animationCategoryIds = [
     ...wowCategoryIds,
-    'guli', 'vocab-town', 'qplay', 'andy-1', 'andy-2', 'andy-3',
+    'guli', 'vocab-town', 'qplay', 'andy-1', 'andy-2', 'andy-3', 'andy-4', 'andy-5', 'andy-6',
     'littlefox-1-tire-town', 'littlefox-1-dino-buddies', 'littlefox-1-bat-and-friends',
     'littlefox-1-big-green-forest',
     'littlefox-2-bird-and-kip', 'littlefox-2-wacky-ricky',
@@ -29,17 +29,17 @@
     'peppa-1', 'peppa-2', 'peppa-3', 'peppa-4', 'peppa-5',
   ];
   const tabCategoryGroups = {
-    animation: [...wowCategoryIds, 'guli', 'qplay', 'vocab-town', 'andy-1', 'andy-2', 'andy-3'],
+    animation: [...wowCategoryIds, 'guli', 'qplay', 'vocab-town', 'andy-1', 'andy-2', 'andy-3', 'andy-4', 'andy-5', 'andy-6'],
     peppa: ['peppa-1'],
     talk: ['talk'],
   };
   const songExcludedCategoryIds = [...animationCategoryIds, 'talk'];
   const animationGroups = [
     { id: 'animation-wow', name: 'Wow English', categoryPrefixes: ['wow-'], icon: 'globe', color: '#d98543' },
-    { id: 'animation-guli', name: '古力小超人', categoryPrefixes: ['guli'], icon: 'globe', color: '#7b88c7' },
-    { id: 'animation-qplay', name: 'Q-play', categoryPrefixes: ['qplay'], icon: 'globe', color: '#d9798f' },
     { id: 'animation-andy', name: 'Andy', categoryPrefixes: ['andy-'], icon: 'globe', color: '#7c9cd5' },
     { id: 'animation-vocab-town', name: 'W-play', categoryPrefixes: ['vocab-town'], icon: 'abc', color: '#57a59a' },
+    { id: 'animation-guli', name: '古力小超人', categoryPrefixes: ['guli'], icon: 'globe', color: '#7b88c7' },
+    { id: 'animation-qplay', name: 'Q-play', categoryPrefixes: ['qplay'], icon: 'globe', color: '#d9798f' },
   ];
   const checkinPlanWeeks = window.SSS_CHECKIN_PLAN_WEEKS || [];
   const collectionTabIds = new Set(['songs', 'animation', 'peppa', 'talk']);
@@ -660,6 +660,9 @@
       { id: 'andy-1', name: '第一季' },
       { id: 'andy-2', name: '第二季' },
       { id: 'andy-3', name: '第三季' },
+      { id: 'andy-4', name: '第四季' },
+      { id: 'andy-5', name: '第五季' },
+      { id: 'andy-6', name: '第六季' },
     ];
     return `
       <div class="secondary-tabs andy-season-tabs" role="tablist" aria-label="Hello Andy 季度">
@@ -1230,7 +1233,13 @@
     const siteSource = bundled ? new URL(song.file, window.location.href).href : null;
     // Newly supplied nursery tracks are not in COS yet; use their same-site copy
     // first to avoid a failed cloud request before playback.
-    const siteAudioFirst = Boolean(siteSource && (song.file.includes('/nursery/') || song.file.includes('/sss-checkin/')));
+    // Andy tracks are deployed same-site as M4A. Prefer that copy so mobile
+    // playback and lock-screen handoff never wait on a failing cloud URL.
+    const siteAudioFirst = Boolean(siteSource && (
+      song.file.includes('/nursery/') ||
+      song.file.includes('/sss-checkin/') ||
+      song.file.includes('/andy/')
+    ));
     // Tencent COS is the primary media origin. Same-site and GitHub raw files
     // remain as automatic fallbacks if a cloud request fails.
     audioSources = [
