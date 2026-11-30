@@ -317,10 +317,23 @@
     return categoryById.get(currentSong()?.category) || categories[0];
   }
 
+  function visibleQueueSongs() {
+    const rows = [...els.playlistGroups.querySelectorAll('.song-row')].filter((row) => !row.hidden);
+    const seen = new Set();
+    return rows
+      .map((row) => songById.get(row.dataset.songId))
+      .filter((song) => {
+        if (!song || seen.has(song.id)) return false;
+        seen.add(song.id);
+        return true;
+      });
+  }
+
   function playbackSongs() {
     if (playbackQueueIds) return playbackQueueIds.map((id) => songById.get(id)).filter(Boolean);
     if (activeTab === 'songs' && songView === 'checkin') return checkinQueueSongs();
-    return songs;
+    const visible = visibleQueueSongs();
+    return visible.length ? visible : songs;
   }
 
   function currentIndex() {
@@ -719,6 +732,8 @@
     els.playlistGroups.querySelectorAll('[data-wow-level]').forEach((button) => {
       button.addEventListener('click', () => {
         activeWowLevel = button.dataset.wowLevel;
+        playbackQueueIds = null;
+        playbackQueueKind = null;
         syncCurrentQueueIfNeeded();
         renderAnimationPlaylist();
       });
@@ -726,6 +741,8 @@
     els.playlistGroups.querySelectorAll('[data-wow-kind]').forEach((button) => {
       button.addEventListener('click', () => {
         activeWowKind = button.dataset.wowKind;
+        playbackQueueIds = null;
+        playbackQueueKind = null;
         syncCurrentQueueIfNeeded();
         renderAnimationPlaylist();
       });
@@ -733,6 +750,8 @@
     els.playlistGroups.querySelectorAll('[data-andy-level]').forEach((button) => {
       button.addEventListener('click', () => {
         activeAndyLevel = button.dataset.andyLevel;
+        playbackQueueIds = null;
+        playbackQueueKind = null;
         renderAnimationPlaylist();
       });
     });
@@ -820,12 +839,16 @@
         setPlayerExpanded(true);
         if (id === currentSongId) togglePlayback();
         else {
-          checkinWeekLoop = false;
-          activeCheckinWeek = null;
           if (activeTab === 'songs' && songView === 'checkin') {
-            playbackQueueIds = checkinQueueSongs().map((song) => song.id);
-            playbackQueueKind = 'checkin';
+            if (checkinWeekLoop && activeCheckinWeek) {
+              playbackQueueIds = checkinWeekSongs(activeCheckinWeek).map((song) => song.id);
+              playbackQueueKind = 'checkin-week';
+            } else {
+              playbackQueueIds = checkinQueueSongs().map((song) => song.id);
+              playbackQueueKind = 'checkin';
+            }
           } else {
+            // A song click gets the queue from the list currently on screen.
             playbackQueueIds = null;
             playbackQueueKind = null;
           }
@@ -1159,12 +1182,13 @@
     els.homeHero.hidden = false;
     document.body.classList.remove('episode-detail-open');
     activeTab = tabId;
-    if (tabId !== 'songs' && playbackQueueKind === 'checkin') {
-      playbackQueueIds = null;
-      playbackQueueKind = null;
-      shuffleQueue = [];
-      shuffleHistory = [];
-    }
+    // Queue scope belongs to the collection the user just opened.
+    playbackQueueIds = null;
+    playbackQueueKind = null;
+    checkinWeekLoop = false;
+    activeCheckinWeek = null;
+    shuffleQueue = [];
+    shuffleHistory = [];
     activeFilter = tabId === 'animation' ? 'animation-wow' : 'all';
     activeWowLevel = 'wow-yellow';
     activeWowKind = 'all';
@@ -1277,6 +1301,8 @@
   function playFavorites() {
     checkinWeekLoop = false;
     activeCheckinWeek = null;
+    playbackQueueIds = null;
+    playbackQueueKind = null;
     const favorites = nurserySongs().filter((song) => favoriteSongIds.has(song.id));
     if (!favorites.length) {
       showToast('还没有收藏儿歌，点击歌曲右侧的星星添加');
@@ -1303,12 +1329,10 @@
       if (!queue.length) return;
       playbackQueueIds = queue.map((song) => song.id);
       playbackQueueKind = 'checkin';
-    } else if (activeTab === 'animation' && activeFilter === 'animation-wow') {
-      const current = currentAnimationQueue();
-      if (!current.length) return;
-      playbackQueueIds = current.map((song) => song.id);
-      playbackQueueKind = 'wow';
     } else {
+      // Use exactly the rows currently visible in the selected collection.
+      // This prevents an animation category from falling back to every audio
+      // item in the whole bottom tab.
       playbackQueueIds = null;
       playbackQueueKind = null;
     }
@@ -1522,6 +1546,10 @@
   // stable parent row so category clicks remain reliable after re-render.
   const selectFilterChip = (chip) => {
     activeFilter = chip.dataset.filter || 'all';
+    playbackQueueIds = null;
+    playbackQueueKind = null;
+    checkinWeekLoop = false;
+    activeCheckinWeek = null;
     syncCurrentQueueIfNeeded();
     applyFilter();
   };
