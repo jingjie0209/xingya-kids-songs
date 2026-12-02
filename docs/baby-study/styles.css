@@ -2089,17 +2089,18 @@ body[data-tab="cards"] .library {
   gap: 14px;
 }
 
-.patterns-access { width: 100%; max-width: 430px; margin: 0 auto; padding: 26px; border: 1px solid rgba(232, 128, 157, .18); border-radius: 24px; background: #fffafc; text-align: center; }
-.patterns-access-icon { display: grid; width: 48px; height: 48px; margin: 0 auto 13px; place-items: center; border-radius: 15px; background: #fff0f5; color: #c25e83; }
-.patterns-access-icon svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
-.patterns-access h2 { margin: 0; font-size: 20px; }
-.patterns-access p { margin: 8px 0 20px; color: var(--muted); font-size: 12px; }
-.patterns-access form { display: grid; gap: 10px; text-align: left; }
-.patterns-access label { font-size: 12px; font-weight: 700; }
-.patterns-access input { width: 100%; min-height: 44px; padding: 10px 13px; border: 1px solid var(--line); border-radius: 12px; background: #fff; font: inherit; }
-.patterns-access button { min-height: 44px; border: 0; border-radius: 12px; background: #c25e83; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
-.patterns-access-error { color: #b42318; font-size: 12px; font-weight: 700; }
-.patterns-access-error[hidden] { display: none; }
+.practice-access { width: 100%; max-width: 430px; margin: 0 auto; padding: 26px; border: 1px solid rgba(232, 128, 157, .18); border-radius: 24px; background: #fffafc; text-align: center; }
+body[data-tab="cards"] .practice-access { width: calc(100% - 26px); }
+.practice-access-icon { display: grid; width: 48px; height: 48px; margin: 0 auto 13px; place-items: center; border-radius: 15px; background: #fff0f5; color: #c25e83; }
+.practice-access-icon svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
+.practice-access h2 { margin: 0; font-size: 20px; }
+.practice-access p { margin: 8px 0 20px; color: var(--muted); font-size: 12px; }
+.practice-access form { display: grid; gap: 10px; text-align: left; }
+.practice-access label { font-size: 12px; font-weight: 700; }
+.practice-access input { width: 100%; min-height: 44px; padding: 10px 13px; border: 1px solid var(--line); border-radius: 12px; background: #fff; font: inherit; }
+.practice-access button { min-height: 44px; border: 0; border-radius: 12px; background: #c25e83; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.practice-access-error { color: #b42318; font-size: 12px; font-weight: 700; }
+.practice-access-error[hidden] { display: none; }
 
 @media (max-width: 860px) {
   .patterns-resource-grid { grid-template-columns: 1fr; }

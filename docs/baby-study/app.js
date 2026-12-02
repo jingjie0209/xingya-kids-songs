@@ -1178,29 +1178,37 @@
   }
 
 
+  function isPracticeAuthorized() {
+    try {
+      return JSON.parse(sessionStorage.getItem(PRACTICE_AUTH_STORE) || 'null')?.ok === true;
+    } catch (error) {
+      return false;
+    }
+  }
+
+  function renderPracticeAccess(tabId) {
+    const name = tabs.find((tab) => tab.id === tabId).name;
+    const icon = tabId === 'cards' ? 'abc' : 'puzzle';
+    els.playlistGroups.innerHTML = `
+      <section class="practice-access" aria-labelledby="practiceAccessTitle">
+        <span class="practice-access-icon"><svg><use href="#icon-${icon}"></use></svg></span>
+        <h2 id="practiceAccessTitle">请输入访问密钥</h2>
+        <p>验证后进入${name}学习资源。</p>
+        <form id="practiceAccessForm">
+          <label for="practiceAccessKey">访问密钥</label>
+          <input id="practiceAccessKey" name="accessKey" type="password" placeholder="输入密钥" autocomplete="off" required>
+          <button type="submit">进入${name}</button>
+          <span class="practice-access-error" role="alert" hidden>密钥不正确，请重试。</span>
+        </form>
+      </section>`;
+  }
+
   function renderPatternsLanding() {
     els.libraryHead.hidden = true;
     els.songViewTabs.hidden = true;
     els.filterRow.hidden = true;
-    let authorized = false;
-    try {
-      authorized = JSON.parse(sessionStorage.getItem(PRACTICE_AUTH_STORE) || 'null')?.ok === true;
-    } catch (error) {
-      authorized = false;
-    }
-    if (!authorized) {
-      els.playlistGroups.innerHTML = `
-        <section class="patterns-access" aria-labelledby="patternsAccessTitle">
-          <span class="patterns-access-icon"><svg><use href="#icon-puzzle"></use></svg></span>
-          <h2 id="patternsAccessTitle">请输入访问密钥</h2>
-          <p>验证后进入随机组句学习资源。</p>
-          <form id="patternsAccessForm">
-            <label for="patternsAccessKey">访问密钥</label>
-            <input id="patternsAccessKey" name="accessKey" type="password" placeholder="输入密钥" autocomplete="off" required>
-            <button type="submit">进入随机组句</button>
-            <span class="patterns-access-error" role="alert" hidden>密钥不正确，请重试。</span>
-          </form>
-        </section>`;
+    if (!isPracticeAuthorized()) {
+      renderPracticeAccess('patterns');
       return;
     }
     els.playlistGroups.innerHTML = `
@@ -1275,7 +1283,11 @@
       els.libraryHead.hidden = true;
       els.songViewTabs.hidden = true;
       els.filterRow.hidden = true;
-      els.playlistGroups.innerHTML = `<iframe class="practice-frame" title="${tabs.find((tab) => tab.id === activeTab).name}" src="practice.html?tab=${activeTab}" loading="eager"></iframe>`;
+      if (isPracticeAuthorized()) {
+        els.playlistGroups.innerHTML = `<iframe class="practice-frame" title="${tabs.find((tab) => tab.id === activeTab).name}" src="practice.html?tab=${activeTab}" loading="eager"></iframe>`;
+      } else {
+        renderPracticeAccess('cards');
+      }
     }
     else if (activeTab === 'songs') renderSongsView();
     else renderPlaylist();
@@ -1698,21 +1710,21 @@
   });
 
   els.playlistGroups.addEventListener('submit', (event) => {
-    if (event.target.id !== 'patternsAccessForm') return;
+    if (event.target.id !== 'practiceAccessForm') return;
     event.preventDefault();
     const accessKey = event.target.elements.accessKey.value.trim();
     const owner = Object.prototype.hasOwnProperty.call(PRACTICE_ACCESS_KEYS, accessKey)
       ? PRACTICE_ACCESS_KEYS[accessKey] : null;
     if (!owner) {
-      event.target.querySelector('.patterns-access-error').hidden = false;
+      event.target.querySelector('.practice-access-error').hidden = false;
       return;
     }
     try {
       sessionStorage.setItem(PRACTICE_AUTH_STORE, JSON.stringify({ ok: true, owner }));
-      renderPatternsLanding();
+      renderCurrentTab();
     } catch (error) {
-      event.target.querySelector('.patterns-access-error').textContent = '无法保存密钥，请检查浏览器存储权限。';
-      event.target.querySelector('.patterns-access-error').hidden = false;
+      event.target.querySelector('.practice-access-error').textContent = '无法保存密钥，请检查浏览器存储权限。';
+      event.target.querySelector('.practice-access-error').hidden = false;
     }
   });
 
