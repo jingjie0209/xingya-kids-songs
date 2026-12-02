@@ -1,0 +1,48 @@
+{
+  "name": "baby专属 · 学习版",
+  "short_name": "baby 学习",
+  "id": "/xingya-kids-songs/baby-study/",
+  "description": "baby专属儿歌、动画片熏听、单词指认与随机组句。",
+  "lang": "zh-CN",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "window-controls-overlay",
+    "standalone"
+  ],
+  "orientation": "any",
+  "background_color": "#f3efe5",
+  "theme_color": "#f7dce6",
+  "categories": [
+    "music",
+    "education",
+    "kids"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192-v3.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512-v3.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-192-v3.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/icon-512-v3.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
