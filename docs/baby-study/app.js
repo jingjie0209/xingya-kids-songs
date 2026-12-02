@@ -58,11 +58,19 @@
   const STORAGE = {
     counts: 'xingya-play-counts-v2',
     daily: 'xingya-daily-stats-v2',
+    weekly: 'xingya-weekly-play-counts-v1',
     current: 'xingya-current-song-v2',
     mode: 'xingya-play-mode-v2',
     volume: 'xingya-volume-v2',
     muted: 'xingya-muted-v2',
     favorites: 'xingya-favorite-songs-v1',
+  };
+  const PRACTICE_AUTH_STORE = 'sss-workbench-access-v1';
+  const PRACTICE_ACCESS_KEYS = {
+    'SUSAN-7KQ2M9': 'A 家庭',
+    'SUSAN-B': 'B 家庭',
+    'SUSAN-C': 'C 家庭',
+    'SUSAN-2026': '试用密钥',
   };
 
   const MODES = {
@@ -167,6 +175,12 @@
     return `${year}-${month}-${day}`;
   }
 
+  function weekKey(date = new Date()) {
+    const monday = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+    monday.setDate(monday.getDate() - (monday.getDay() + 6) % 7);
+    return dayKey(monday);
+  }
+
   function createDailyStats() {
     return {
       date: dayKey(),
@@ -219,6 +233,16 @@
   let checkinWeekLoop = false;
   let playCounts = normalizeCounts(readJSON(STORAGE.counts, readJSON('xingya-play-counts-v1', {})));
   let daily = normalizeDaily(readJSON(STORAGE.daily, readJSON('xingya-daily-stats-v1', null)));
+  const createWeeklyStats = () => ({
+    week: weekKey(),
+    startedOn: dayKey(),
+    playCounts: normalizeCounts(daily.playCounts),
+  });
+  const savedWeekly = readJSON(STORAGE.weekly, null);
+  let weekly = savedWeekly?.week === weekKey()
+    ? { week: savedWeekly.week, startedOn: savedWeekly.startedOn || savedWeekly.week, playCounts: normalizeCounts(savedWeekly.playCounts) }
+    : createWeeklyStats();
+  if (savedWeekly?.week !== weekly.week) writeJSON(STORAGE.weekly, weekly);
   let savedCurrentSong = storedValue(STORAGE.current, 'xingya-current-song-v1');
   let currentSongId = songById.has(savedCurrentSong)
     ? savedCurrentSong
@@ -403,6 +427,17 @@
     writeJSON(STORAGE.daily, daily);
   }
 
+  function persistWeekly() {
+    writeJSON(STORAGE.weekly, weekly);
+  }
+
+  function ensureWeek() {
+    if (weekly.week !== weekKey()) {
+      weekly = createWeeklyStats();
+      persistWeekly();
+    }
+  }
+
   function addPlaybackTime(startWall, endWall) {
     if (endWall <= startWall || !currentSongId) return;
     const todayStart = new Date();
@@ -428,11 +463,14 @@
     if (sessionCounted || !currentSongId) return;
     sessionCounted = true;
     ensureToday();
+    ensureWeek();
     playCounts[currentSongId] = (Number(playCounts[currentSongId]) || 0) + 1;
     daily.playCounts[currentSongId] = (Number(daily.playCounts[currentSongId]) || 0) + 1;
+    weekly.playCounts[currentSongId] = (Number(weekly.playCounts[currentSongId]) || 0) + 1;
     statsDirty = true;
     persistCounts();
     persistDaily();
+    persistWeekly();
     updateCountsUI();
     if (els.statsDialog.open) renderStats();
   }
@@ -1098,6 +1136,7 @@
 
   function renderStats() {
     ensureToday();
+    ensureWeek();
     const date = new Intl.DateTimeFormat('zh-CN', {
       year: 'numeric',
       month: 'long',
@@ -1106,6 +1145,23 @@
     }).format(new Date());
     els.statsDate.textContent = `${date} · 每天零点自动开启新记录`;
     updateCountsUI();
+    const rankedWeekly = allSongs
+      .map((song) => ({ song, count: Number(weekly.playCounts[song.id]) || 0 }))
+      .filter(({ count }) => count > 0)
+      .sort((first, second) => second.count - first.count)
+      .slice(0, 5);
+    const weekStart = new Date(`${weekly.week}T00:00:00`);
+    const weekEnd = new Date(weekStart);
+    weekEnd.setDate(weekEnd.getDate() + 6);
+    const monthDay = (dateValue) => `${dateValue.getMonth() + 1}月${dateValue.getDate()}日`;
+    document.getElementById('weeklyTopDate').textContent = weekly.startedOn > weekly.week
+      ? `自 ${monthDay(new Date(`${weekly.startedOn}T00:00:00`))}起记录`
+      : `${monthDay(weekStart)}–${monthDay(weekEnd)}`;
+    document.getElementById('weeklyTopList').innerHTML = rankedWeekly.length
+      ? rankedWeekly.map(({ song, count }, index) => `
+        <li><span class="weekly-top-rank">${index + 1}</span><div class="weekly-top-song"><strong>${song.title}</strong><span>${song.zh}</span></div><b>${count} 次</b></li>
+      `).join('')
+      : '<li class="weekly-top-empty">本周还没有播放记录</li>';
   }
 
   function renderEmptyTab() {
@@ -1126,6 +1182,27 @@
     els.libraryHead.hidden = true;
     els.songViewTabs.hidden = true;
     els.filterRow.hidden = true;
+    let authorized = false;
+    try {
+      authorized = JSON.parse(sessionStorage.getItem(PRACTICE_AUTH_STORE) || 'null')?.ok === true;
+    } catch (error) {
+      authorized = false;
+    }
+    if (!authorized) {
+      els.playlistGroups.innerHTML = `
+        <section class="patterns-access" aria-labelledby="patternsAccessTitle">
+          <span class="patterns-access-icon"><svg><use href="#icon-puzzle"></use></svg></span>
+          <h2 id="patternsAccessTitle">请输入访问密钥</h2>
+          <p>验证后进入随机组句学习资源。</p>
+          <form id="patternsAccessForm">
+            <label for="patternsAccessKey">访问密钥</label>
+            <input id="patternsAccessKey" name="accessKey" type="password" placeholder="输入密钥" autocomplete="off" required>
+            <button type="submit">进入随机组句</button>
+            <span class="patterns-access-error" role="alert" hidden>密钥不正确，请重试。</span>
+          </form>
+        </section>`;
+      return;
+    }
     els.playlistGroups.innerHTML = `
       <section class="resource-grid patterns-resource-grid" aria-label="随机组句学习资源">
         <a class="resource-card" href="https://jingjie0209.github.io/susan-grammar-study-notes/ladder-index.html?ui=20261202-ladder-tables-local-1">
@@ -1138,8 +1215,6 @@
   function renderParent() {
     ensureToday();
     const nursery = nurserySongs();
-    const checkinSongs = checkinPlanWeeks.flatMap((week) => week.songs)
-      .map((entry) => songById.get(entry.songId)).filter(Boolean);
     const listened = (song) => Number(playCounts[song.id]) > 0;
     const playedToday = (song) => Number(daily.playCounts[song.id]) > 0;
     const readProgress = (key) => {
@@ -1172,7 +1247,6 @@
             ${reportCard('熏听时长', formatCompactDuration(daily.totalMs), '今天的播放时间')}
             ${reportCard('今日儿歌', `${nursery.filter(playedToday).length} 首`, '今天听过的儿歌')}
             ${reportCard('今日动画', `${allSongs.filter((song) => !nursery.includes(song) && playedToday(song)).length} 集`, '今天听过的动画')}
-            ${reportCard('播放次数', `${todayPlayCount()} 次`, '今天累计播放')}
           </div>
         </section>
         <section class="parent-report-section">
@@ -1180,11 +1254,10 @@
           <h3 class="parent-report-subtitle">输入端 · 儿歌与卡片</h3>
           <div class="parent-report-grid">
             ${reportCard('儿歌已听', `${nursery.filter(listened).length}/${nursery.length}`, '至少播放一次', nursery.filter(listened).length, nursery.length)}
-            ${reportCard('打卡计划已听', `${checkinSongs.filter(listened).length}/${checkinSongs.length}`, '至少播放一次', checkinSongs.filter(listened).length, checkinSongs.length)}
             ${reportCard('单词指认', `${doneCards}/100`, '标记已学', doneCards, 100)}
           </div>
           <h3 class="parent-report-subtitle">输出端 · 基础句型</h3>
-          <div class="parent-report-grid">
+          <div class="parent-report-grid parent-report-output">
             ${reportCard('名词句型', `${countPatterns('名词卡')} 条`, '已完成')}
             ${reportCard('动词句型', `${countPatterns('动词卡')} 条`, '已完成')}
             ${reportCard('形容词句型', `${countPatterns('形容词卡')} 条`, '已完成')}
@@ -1624,6 +1697,25 @@
     switchTab(button.dataset.tab);
   });
 
+  els.playlistGroups.addEventListener('submit', (event) => {
+    if (event.target.id !== 'patternsAccessForm') return;
+    event.preventDefault();
+    const accessKey = event.target.elements.accessKey.value.trim();
+    const owner = Object.prototype.hasOwnProperty.call(PRACTICE_ACCESS_KEYS, accessKey)
+      ? PRACTICE_ACCESS_KEYS[accessKey] : null;
+    if (!owner) {
+      event.target.querySelector('.patterns-access-error').hidden = false;
+      return;
+    }
+    try {
+      sessionStorage.setItem(PRACTICE_AUTH_STORE, JSON.stringify({ ok: true, owner }));
+      renderPatternsLanding();
+    } catch (error) {
+      event.target.querySelector('.patterns-access-error').textContent = '无法保存密钥，请检查浏览器存储权限。';
+      event.target.querySelector('.patterns-access-error').hidden = false;
+    }
+  });
+
   els.miniPlayerButton.addEventListener('click', () => {
     setPlayerExpanded(!playerExpanded);
   });
@@ -1744,9 +1836,11 @@
     if (!window.confirm('确定清空全部歌曲的播放次数和今日聆听时长吗？')) return;
     playCounts = normalizeCounts({});
     daily = createDailyStats();
+    weekly = createWeeklyStats();
     sessionCounted = false;
     persistCounts();
     persistDaily();
+    persistWeekly();
     updateCountsUI();
     renderStats();
     updateSongRows();

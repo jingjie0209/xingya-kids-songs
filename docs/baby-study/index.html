@@ -12,7 +12,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon-v3.png?v=33">
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v3.png?v=33">
-  <link rel="stylesheet" href="styles.css?v=145">
+  <link rel="stylesheet" href="styles.css?v=150">
   <title>baby专属 · 学习版</title>
 </head>
 <body data-tab="songs">
@@ -261,6 +261,13 @@
       </article>
     </div>
     <div class="report-section">
+      <section class="weekly-top" aria-labelledby="weeklyTopTitle">
+        <div class="weekly-top-head">
+          <h3 id="weeklyTopTitle">本周 Top 5</h3>
+          <span id="weeklyTopDate"></span>
+        </div>
+        <ol class="weekly-top-list" id="weeklyTopList"></ol>
+      </section>
       <div class="report-section-head">
         <div>
           <h3>每首歌播放次数</h3>
@@ -317,6 +324,6 @@
 
   <script src="songs.js?v=137"></script>
   <script src="checkin-songs.js?v=137"></script>
-  <script src="app.js?v=142"></script>
+  <script src="app.js?v=146"></script>
 </body>
 </html>
