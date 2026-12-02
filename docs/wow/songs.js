@@ -818,6 +818,14 @@ window.SONGS = [
     "file": "media/audio/we-all-fall-down.m4a"
   },
   {
+    "id": "the-hokey-pokey-shake",
+    "title": "The Hokey Pokey Shake",
+    "zh": "Hokey Pokey 摇一摇",
+    "category": "games",
+    "duration": 164.0722,
+    "file": "media/audio/the-hokey-pokey-shake.m4a"
+  },
+  {
     "id": "walking-walking",
     "title": "Walking Walking",
     "zh": "走一走",
