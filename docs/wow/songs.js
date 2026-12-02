@@ -554,6 +554,14 @@ window.SONGS = [
     "file": "media/audio/one-little-finger.m4a"
   },
   {
+    "id": "here-we-go-looby-loo",
+    "title": "Here We Go Looby Loo",
+    "zh": "Looby Loo 转圈舞",
+    "category": "body",
+    "duration": 116.842812,
+    "file": "media/audio/here-we-go-looby-loo.m4a"
+  },
+  {
     "id": "im-a-little-snowman",
     "title": "I’m A Little Snowman",
     "zh": "我是小雪人",
