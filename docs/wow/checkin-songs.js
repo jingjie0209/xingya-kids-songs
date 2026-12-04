@@ -110,6 +110,14 @@ window.SSS_CHECKIN_EXTRA_SONGS = [
     "category": "world",
     "duration": 77.348571,
     "file": "media/audio/sss-checkin/my-house.m4a"
+  },
+  {
+    "id": "checkin-the-finger-family",
+    "title": "The Finger Family",
+    "zh": "手指家庭 · 认识家人",
+    "category": "social",
+    "duration": 197.32,
+    "file": "media/audio/sss-checkin/the-finger-family.mp3"
   }
 ];
 
@@ -393,6 +401,18 @@ window.SSS_CHECKIN_PLAN_WEEKS = [
         "title": "My House",
         "no": 3,
         "songId": "checkin-my-house"
+      }
+    ]
+  },
+  {
+    "week": 10,
+    "theme": "家庭认知：认识家人",
+    "songs": [
+      {
+        "sourceId": "plan-w10-01",
+        "title": "The Finger Family",
+        "no": 1,
+        "songId": "checkin-the-finger-family"
       }
     ]
   }
