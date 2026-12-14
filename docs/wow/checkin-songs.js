@@ -118,6 +118,166 @@ window.SSS_CHECKIN_EXTRA_SONGS = [
     "category": "social",
     "duration": 197.32,
     "file": "media/audio/sss-checkin/the-finger-family.mp3"
+  },
+  {
+    "id": "checkin-down-by-the-bay",
+    "title": "Down By The Bay",
+    "zh": "海湾边上 · 童谣问答",
+    "category": "world",
+    "duration": 103.056256,
+    "file": "media/audio/sss-checkin/down-by-the-bay.mp3"
+  },
+  {
+    "id": "checkin-a-sailor-went-to-sea",
+    "title": "A Sailor Went To Sea",
+    "zh": "水手出海去",
+    "category": "world",
+    "duration": 200.881633,
+    "file": "media/audio/sss-checkin/a-sailor-went-to-sea.mp3"
+  },
+  {
+    "id": "checkin-baby-shark",
+    "title": "Baby Shark",
+    "zh": "鲨鱼宝宝",
+    "category": "world",
+    "duration": 189.831837,
+    "file": "media/audio/sss-checkin/baby-shark.mp3"
+  },
+  {
+    "id": "checkin-walking-in-the-jungle",
+    "title": "Walking In The Jungle",
+    "zh": "走进丛林 · 动物认知",
+    "category": "world",
+    "duration": 192.940417,
+    "file": "media/audio/sss-checkin/walking-in-the-jungle.mp3"
+  },
+  {
+    "id": "checkin-the-ants-go-marching",
+    "title": "The Ants Go Marching",
+    "zh": "蚂蚁行军 · 数字认知",
+    "category": "world",
+    "duration": 130.429388,
+    "file": "media/audio/sss-checkin/the-ants-go-marching.mp3"
+  },
+  {
+    "id": "checkin-jobs",
+    "title": "Jobs Song",
+    "zh": "职业认知：长大想做什么",
+    "category": "world",
+    "duration": 88.42449,
+    "file": "media/audio/sss-checkin/jobs.mp3"
+  },
+  {
+    "id": "checkin-the-shape-song-1",
+    "title": "The Shape Song #1",
+    "zh": "形状歌 · 认识形状",
+    "category": "world",
+    "duration": 250.67102,
+    "file": "media/audio/sss-checkin/the-shape-song-1.mp3"
+  },
+  {
+    "id": "checkin-ten-in-the-bed",
+    "title": "Ten In The Bed",
+    "zh": "床上十个小朋友 · 倒数",
+    "category": "world",
+    "duration": 171.650612,
+    "file": "media/audio/sss-checkin/ten-in-the-bed.mp3"
+  },
+  {
+    "id": "checkin-hows-the-weather",
+    "title": "How's The Weather",
+    "zh": "今天天气怎么样",
+    "category": "world",
+    "duration": 126.432653,
+    "file": "media/audio/sss-checkin/hows-the-weather.mp3"
+  },
+  {
+    "id": "checkin-days-of-the-week",
+    "title": "Days Of The Week",
+    "zh": "星期歌 · 一周七天",
+    "category": "world",
+    "duration": 85.472653,
+    "file": "media/audio/sss-checkin/days-of-the-week.mp3"
+  },
+  {
+    "id": "checkin-the-months-chant",
+    "title": "The Months Chant",
+    "zh": "月份歌 · 十二个月",
+    "category": "world",
+    "duration": 138.736327,
+    "file": "media/audio/sss-checkin/the-months-chant.mp3"
+  },
+  {
+    "id": "checkin-seasons-of-the-year",
+    "title": "Seasons Of The Year",
+    "zh": "四季歌 · 一年四季",
+    "category": "world",
+    "duration": 231.78449,
+    "file": "media/audio/sss-checkin/seasons-of-the-year.mp3"
+  },
+  {
+    "id": "checkin-five-little-pumpkins",
+    "title": "Five Little Pumpkins",
+    "zh": "五个小南瓜 · 万圣节童谣",
+    "category": "games",
+    "duration": 199.183673,
+    "file": "media/audio/sss-checkin/five-little-pumpkins.mp3"
+  },
+  {
+    "id": "checkin-mixing-colors",
+    "title": "Mixing Colors",
+    "zh": "混色歌 · 颜色混合",
+    "category": "world",
+    "duration": 134.321633,
+    "file": "media/audio/sss-checkin/mixing-colors.mp3"
+  },
+  {
+    "id": "checkin-the-wheels-on-the-bus",
+    "title": "The Wheels On The Bus",
+    "zh": "巴士的轮子转呀转",
+    "category": "world",
+    "duration": 152.372245,
+    "file": "media/audio/sss-checkin/the-wheels-on-the-bus.mp3"
+  },
+  {
+    "id": "checkin-driving-in-my-car",
+    "title": "Driving In My Car",
+    "zh": "开着我的小汽车",
+    "category": "world",
+    "duration": 144.300408,
+    "file": "media/audio/sss-checkin/driving-in-my-car.mp3"
+  },
+  {
+    "id": "checkin-school-things",
+    "title": "School Things",
+    "zh": "文具歌 · 学习用品",
+    "category": "world",
+    "duration": 157.022041,
+    "file": "media/audio/sss-checkin/school-things.mp3"
+  },
+  {
+    "id": "checkin-when-the-band-comes-marching",
+    "title": "When The Band Comes Marching",
+    "zh": "乐队来了 · 认识乐器",
+    "category": "world",
+    "duration": 195.082449,
+    "file": "media/audio/sss-checkin/when-the-band-comes-marching.mp3"
+  },
+  {
+    "id": "checkin-we-wish-you-a-merry-christmas",
+    "title": "We Wish You A Merry Christmas",
+    "zh": "我们祝你圣诞快乐",
+    "category": "holidays",
+    "duration": 120.137143,
+    "file": "media/audio/sss-checkin/we-wish-you-a-merry-christmas.mp3"
+  },
+  {
+    "id": "checkin-jingle-bells",
+    "title": "Jingle Bells",
+    "zh": "铃儿响叮当",
+    "category": "holidays",
+    "duration": 127.38322,
+    "file": "media/audio/sss-checkin/jingle-bells.m4a"
   }
 ];
 
@@ -245,6 +405,12 @@ window.SSS_CHECKIN_PLAN_WEEKS = [
         "title": "Red Yellow Green Blue",
         "no": 4,
         "songId": "red-yellow-green-blue"
+      },
+      {
+        "sourceId": "plan-w3-05",
+        "title": "Mixing Colors",
+        "no": 5,
+        "songId": "checkin-mixing-colors"
       }
     ]
   },
@@ -337,33 +503,27 @@ window.SSS_CHECKIN_PLAN_WEEKS = [
         "songId": "checkin-peekaboo-halloween"
       },
       {
-        "sourceId": "plan-25-01",
-        "title": "Do You Like Broccoli Ice Cream",
-        "no": 2,
-        "songId": "broccoli-ice-cream"
-      },
-      {
         "sourceId": "plan-25-02",
         "title": "Do You Like Spaghetti Yogurt",
-        "no": 3,
+        "no": 2,
         "songId": "checkin-spaghetti-yogurt"
       },
       {
         "sourceId": "plan-50-01",
         "title": "Apples & Bananas",
-        "no": 4,
+        "no": 3,
         "songId": "apples-bananas"
       },
       {
         "sourceId": "plan-26-02",
         "title": "Are You Hungry",
-        "no": 5,
+        "no": 4,
         "songId": "are-you-hungry"
       },
       {
         "sourceId": "plan-26-03",
         "title": "Who Took The Cookie",
-        "no": 6,
+        "no": 5,
         "songId": "checkin-who-took-cookie"
       }
     ]
@@ -395,12 +555,6 @@ window.SSS_CHECKIN_PLAN_WEEKS = [
         "title": "Rock Scissors Paper #1",
         "no": 2,
         "songId": "rock-scissors-paper-1"
-      },
-      {
-        "sourceId": "plan-w9-03",
-        "title": "My House",
-        "no": 3,
-        "songId": "checkin-my-house"
       }
     ]
   },
@@ -413,6 +567,228 @@ window.SSS_CHECKIN_PLAN_WEEKS = [
         "title": "The Finger Family",
         "no": 1,
         "songId": "checkin-the-finger-family"
+      }
+    ]
+  },
+  {
+    "week": 11,
+    "theme": "食物认知：喜欢与不喜欢",
+    "songs": [
+      {
+        "sourceId": "plan-25-01",
+        "title": "Do You Like Broccoli Ice Cream",
+        "no": 1,
+        "songId": "broccoli-ice-cream"
+      }
+    ]
+  },
+  {
+    "week": 12,
+    "theme": "节日主题：圣诞快乐",
+    "songs": [
+      {
+        "sourceId": "plan-w11x-01",
+        "title": "We Wish You A Merry Christmas",
+        "no": 1,
+        "songId": "checkin-we-wish-you-a-merry-christmas"
+      },
+      {
+        "sourceId": "plan-w11x-02",
+        "title": "Jingle Bells",
+        "no": 2,
+        "songId": "checkin-jingle-bells"
+      }
+    ]
+  },
+  {
+    "week": 13,
+    "theme": "房间主题：我的家",
+    "songs": [
+      {
+        "sourceId": "plan-w9-03",
+        "title": "My House",
+        "no": 1,
+        "songId": "checkin-my-house"
+      }
+    ]
+  },
+  {
+    "week": 14,
+    "theme": "童谣问答：海湾边的奇思妙想",
+    "songs": [
+      {
+        "sourceId": "plan-w13-01",
+        "title": "Down By The Bay",
+        "no": 1,
+        "songId": "checkin-down-by-the-bay"
+      }
+    ]
+  },
+  {
+    "week": 15,
+    "theme": "海洋主题：水手与鲨鱼",
+    "songs": [
+      {
+        "sourceId": "plan-w14-01",
+        "title": "A Sailor Went To Sea",
+        "no": 1,
+        "songId": "checkin-a-sailor-went-to-sea"
+      },
+      {
+        "sourceId": "plan-w14-02",
+        "title": "Baby Shark",
+        "no": 2,
+        "songId": "checkin-baby-shark"
+      }
+    ]
+  },
+  {
+    "week": 16,
+    "theme": "丛林探险：动物认知",
+    "songs": [
+      {
+        "sourceId": "plan-w15-01",
+        "title": "Walking In The Jungle",
+        "no": 1,
+        "songId": "checkin-walking-in-the-jungle"
+      }
+    ]
+  },
+  {
+    "week": 17,
+    "theme": "昆虫认知：蚂蚁行军",
+    "songs": [
+      {
+        "sourceId": "plan-w16-01",
+        "title": "The Ants Go Marching",
+        "no": 1,
+        "songId": "checkin-the-ants-go-marching"
+      }
+    ]
+  },
+  {
+    "week": 18,
+    "theme": "文具认知：学习用品",
+    "songs": [
+      {
+        "sourceId": "plan-w17-01",
+        "title": "School Things",
+        "no": 1,
+        "songId": "checkin-school-things"
+      }
+    ]
+  },
+  {
+    "week": 19,
+    "theme": "乐器认知：乐队来了",
+    "songs": [
+      {
+        "sourceId": "plan-w18-01",
+        "title": "When The Band Comes Marching",
+        "no": 1,
+        "songId": "checkin-when-the-band-comes-marching"
+      }
+    ]
+  },
+  {
+    "week": 20,
+    "theme": "交通工具认知",
+    "songs": [
+      {
+        "sourceId": "plan-w19-01",
+        "title": "The Wheels On The Bus",
+        "no": 1,
+        "songId": "checkin-the-wheels-on-the-bus"
+      },
+      {
+        "sourceId": "plan-w19-02",
+        "title": "Driving In My Car",
+        "no": 2,
+        "songId": "checkin-driving-in-my-car"
+      }
+    ]
+  },
+  {
+    "week": 21,
+    "theme": "职业认知：长大想做什么",
+    "songs": [
+      {
+        "sourceId": "plan-w20-01",
+        "title": "Jobs Song",
+        "no": 1,
+        "songId": "checkin-jobs"
+      }
+    ]
+  },
+  {
+    "week": 22,
+    "theme": "形状认知",
+    "songs": [
+      {
+        "sourceId": "plan-w21-01",
+        "title": "The Shape Song #1",
+        "no": 1,
+        "songId": "checkin-the-shape-song-1"
+      }
+    ]
+  },
+  {
+    "week": 23,
+    "theme": "数字认知：床上十个小朋友",
+    "songs": [
+      {
+        "sourceId": "plan-w22-01",
+        "title": "Ten In The Bed",
+        "no": 1,
+        "songId": "checkin-ten-in-the-bed"
+      }
+    ]
+  },
+  {
+    "week": 24,
+    "theme": "天气认知",
+    "songs": [
+      {
+        "sourceId": "plan-w23-01",
+        "title": "How's The Weather",
+        "no": 1,
+        "songId": "checkin-hows-the-weather"
+      }
+    ]
+  },
+  {
+    "week": 25,
+    "theme": "时间认知：星期、月份与四季",
+    "songs": [
+      {
+        "sourceId": "plan-w24-01",
+        "title": "Days Of The Week",
+        "no": 1,
+        "songId": "checkin-days-of-the-week"
+      },
+      {
+        "sourceId": "plan-w24-02",
+        "title": "The Months Chant",
+        "no": 2,
+        "songId": "checkin-the-months-chant"
+      },
+      {
+        "sourceId": "plan-w24-03",
+        "title": "Seasons Of The Year",
+        "no": 3,
+        "songId": "checkin-seasons-of-the-year"
+      }
+    ]
+  },
+  {
+    "week": 26,
+    "theme": "节日童谣：五个小南瓜",
+    "songs": [
+      {
+        "sourceId": "plan-w25-01",
+        "title": "Five Little Pumpkins",
+        "no": 1,
+        "songId": "checkin-five-little-pumpkins"
       }
     ]
   }
