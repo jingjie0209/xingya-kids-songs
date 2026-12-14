@@ -333,6 +333,14 @@ window.SONG_CATEGORIES = [
     "note": "小猪佩奇动画音频",
     "icon": "hand",
     "color": "#8d83c9"
+  },
+  {
+    "id": "biscuit",
+    "name": "饼干狗",
+    "english": "BISCUIT",
+    "note": "饼干狗绘本音频",
+    "icon": "paw",
+    "color": "#c58b5a"
   }
 ];
 
@@ -10895,5 +10903,23 @@ window.SONGS = [
     {"id":"andy-6-029","title":"On the Subway","zh":"Hello Andy 第6辑","category":"andy-6","duration":86.826667,"file":"media/audio/andy/andy-6/andy-6-029.m4a"},
     {"id":"andy-6-030","title":"Take Some Medicine","zh":"Hello Andy 第6辑","category":"andy-6","duration":80.021333,"file":"media/audio/andy/andy-6/andy-6-030.m4a"},
     {"id":"andy-6-031","title":"Making Prints","zh":"Hello Andy 第6辑","category":"andy-6","duration":60.16,"file":"media/audio/andy/andy-6/andy-6-031.m4a"},
-    {"id":"andy-6-032","title":"Big Sale!","zh":"Hello Andy 第6辑","category":"andy-6","duration":77.077333,"file":"media/audio/andy/andy-6/andy-6-032.m4a"}
+    {"id":"andy-6-032","title":"Big Sale!","zh":"Hello Andy 第6辑","category":"andy-6","duration":77.077333,"file":"media/audio/andy/andy-6/andy-6-032.m4a"},
+    {"id":"biscuit-01","title":"Biscuit","zh":"饼干狗","category":"biscuit","duration":166.060375,"file":"media/audio/biscuit/biscuit-01.mp3"},
+    {"id":"biscuit-02","title":"Biscuit Finds a Friend","zh":"饼干狗","category":"biscuit","duration":159.555875,"file":"media/audio/biscuit/biscuit-02.mp3"},
+    {"id":"biscuit-03","title":"Biscuit's New Trick","zh":"饼干狗","category":"biscuit","duration":143.542812,"file":"media/audio/biscuit/biscuit-03.mp3"},
+    {"id":"biscuit-04","title":"Biscuit Goes to School","zh":"饼干狗","category":"biscuit","duration":144.561625,"file":"media/audio/biscuit/biscuit-04.mp3"},
+    {"id":"biscuit-05","title":"Bathtime for Biscuit","zh":"饼干狗","category":"biscuit","duration":155.062813,"file":"media/audio/biscuit/biscuit-05.mp3"},
+    {"id":"biscuit-06","title":"Biscuit Wants to Play","zh":"饼干狗","category":"biscuit","duration":166.556688,"file":"media/audio/biscuit/biscuit-06.mp3"},
+    {"id":"biscuit-07","title":"Biscuit's Big Friend","zh":"饼干狗","category":"biscuit","duration":149.054688,"file":"media/audio/biscuit/biscuit-07.mp3"},
+    {"id":"biscuit-08","title":"Biscuit in the Garden","zh":"饼干狗","category":"biscuit","duration":217.54775,"file":"media/audio/biscuit/biscuit-08.mp3"},
+    {"id":"biscuit-09","title":"Biscuit and the Little Pup","zh":"饼干狗","category":"biscuit","duration":174.550187,"file":"media/audio/biscuit/biscuit-09.mp3"},
+    {"id":"biscuit-10","title":"Biscuit and the Lost Teddy Bear","zh":"饼干狗","category":"biscuit","duration":216.05875,"file":"media/audio/biscuit/biscuit-10.mp3"},
+    {"id":"biscuit-11","title":"Biscuit Loves the Library","zh":"饼干狗","category":"biscuit","duration":198.060375,"file":"media/audio/biscuit/biscuit-11.mp3"},
+    {"id":"biscuit-12","title":"Biscuit Takes a Walk","zh":"饼干狗","category":"biscuit","duration":172.042438,"file":"media/audio/biscuit/biscuit-12.mp3"},
+    {"id":"biscuit-13","title":"Biscuit and the Baby","zh":"饼干狗","category":"biscuit","duration":184.05875,"file":"media/audio/biscuit/biscuit-13.mp3"},
+    {"id":"biscuit-14","title":"Biscuit Meets the Class Pet","zh":"饼干狗","category":"biscuit","duration":180.062,"file":"media/audio/biscuit/biscuit-14.mp3"},
+    {"id":"biscuit-15","title":"Biscuit Plays Ball","zh":"饼干狗","category":"biscuit","duration":208.561625,"file":"media/audio/biscuit/biscuit-15.mp3"},
+    {"id":"biscuit-16","title":"Biscuit Visits the Big City","zh":"饼干狗","category":"biscuit","duration":170.057125,"file":"media/audio/biscuit/biscuit-16.mp3"},
+    {"id":"biscuit-17","title":"Biscuit Wins a Prize","zh":"饼干狗","category":"biscuit","duration":180.062,"file":"media/audio/biscuit/biscuit-17.mp3"},
+    {"id":"biscuit-18","title":"Biscuit's Day at the Farm","zh":"饼干狗","category":"biscuit","duration":167.549375,"file":"media/audio/biscuit/biscuit-18.mp3"}
   ];
