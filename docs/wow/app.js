@@ -12,7 +12,7 @@
   const allCategories = window.SONG_CATEGORIES || [];
   const tabs = [
     { id: 'songs', name: '儿歌', icon: 'music' },
-    { id: 'animation', name: '动画片熏听', icon: 'globe' },
+    { id: 'animation', name: '动画熏听', icon: 'globe' },
     { id: 'peppa', name: '小猪佩奇', icon: 'paw' },
     { id: 'talk', name: '见物能聊', icon: 'hand' },
   ];
@@ -22,6 +22,7 @@
   const animationCategoryIds = [
     ...wowCategoryIds,
     'guli', 'vocab-town', 'qplay', 'biscuit', 'andy-1', 'andy-2', 'andy-3', 'andy-4', 'andy-5', 'andy-6',
+    'heinemann-gk2',
     'littlefox-1-tire-town', 'littlefox-1-dino-buddies', 'littlefox-1-bat-and-friends',
     'littlefox-1-big-green-forest',
     'littlefox-2-bird-and-kip', 'littlefox-2-wacky-ricky',
@@ -29,7 +30,7 @@
     'peppa-1', 'peppa-2', 'peppa-3', 'peppa-4', 'peppa-5',
   ];
   const tabCategoryGroups = {
-    animation: [...wowCategoryIds, 'guli', 'qplay', 'vocab-town', 'biscuit', 'andy-1', 'andy-2', 'andy-3', 'andy-4', 'andy-5', 'andy-6'],
+    animation: [...wowCategoryIds, 'guli', 'qplay', 'vocab-town', 'biscuit', 'andy-1', 'andy-2', 'andy-3', 'andy-4', 'andy-5', 'andy-6', 'heinemann-gk2'],
     peppa: ['peppa-1'],
     talk: ['talk'],
   };
@@ -37,6 +38,7 @@
   const animationGroups = [
     { id: 'animation-wow', name: 'Wow English', categoryPrefixes: ['wow-'], icon: 'globe', color: '#d98543' },
     { id: 'animation-andy', name: 'Andy', categoryPrefixes: ['andy-'], icon: 'globe', color: '#7c9cd5' },
+    { id: 'animation-heinemann', name: '海尼曼', categoryPrefixes: ['heinemann-'], icon: 'globe', color: '#5b9bd5' },
     { id: 'animation-vocab-town', name: 'W-play', categoryPrefixes: ['vocab-town'], icon: 'abc', color: '#57a59a' },
     { id: 'animation-guli', name: '古力小超人', categoryPrefixes: ['guli'], icon: 'globe', color: '#7b88c7' },
     { id: 'animation-qplay', name: 'Q-play', categoryPrefixes: ['qplay'], icon: 'globe', color: '#d9798f' },
@@ -231,6 +233,7 @@
   let activeWowLevel = 'wow-yellow';
   let activeWowKind = 'all';
   let activeAndyLevel = 'andy-1';
+  let activeHeinemannLevel = 'heinemann-gk2';
   let sessionCounted = false;
   let lastTickWall = Date.now();
   let lastPersist = 0;
@@ -672,6 +675,17 @@
     `;
   }
 
+  function renderHeinemannLevelTabs() {
+    const levels = categories
+      .filter((category) => category.id.startsWith('heinemann-'))
+      .map((category) => ({ id: category.id, name: category.name.replace('海尼曼 ', '') }));
+    return `
+      <div class="secondary-tabs heinemann-level-tabs" role="tablist" aria-label="海尼曼分级">
+        ${levels.map((level) => `<button class="secondary-tab heinemann-level-tab ${activeHeinemannLevel === level.id ? 'is-active' : ''}" type="button" data-heinemann-level="${level.id}">${level.name}</button>`).join('')}
+      </div>
+    `;
+  }
+
   function renderAnimationPlaylist() {
     els.libraryHead.hidden = false;
     els.songViewTabs.hidden = true;
@@ -682,6 +696,7 @@
     );
     const wowSelected = visible.some((group) => group.id === 'animation-wow');
     const andySelected = visible.some((group) => group.id === 'animation-andy');
+    const heinemannSelected = visible.some((group) => group.id === 'animation-heinemann');
     const wowSongs = wowSelected
       ? animationSongs(animationGroups.find((group) => group.id === 'animation-wow'))
           .filter((song) => song.category === activeWowLevel && (activeWowKind === 'all' || wowSongKind(song) === activeWowKind))
@@ -689,6 +704,10 @@
     const andySongs = andySelected
       ? animationSongs(animationGroups.find((group) => group.id === 'animation-andy'))
           .filter((song) => song.category === activeAndyLevel)
+      : [];
+    const heinemannSongs = heinemannSelected
+      ? animationSongs(animationGroups.find((group) => group.id === 'animation-heinemann'))
+          .filter((song) => song.category === activeHeinemannLevel)
       : [];
     const wowHtml = wowSelected ? `
       <section class="song-group wow-level-group" data-group-category="animation-wow">
@@ -716,7 +735,20 @@
           </button>`).join('')}</div>
       </section>
     ` : '';
-    const otherHtml = visible.filter((group) => !['animation-wow', 'animation-andy'].includes(group.id)).map((group) => {
+    const heinemannHtml = heinemannSelected ? `
+      <section class="song-group heinemann-level-group" data-group-category="animation-heinemann">
+        ${renderHeinemannLevelTabs()}
+        <div class="song-list">${heinemannSongs.map((song, index) => `
+          <button class="song-row" type="button" data-song-id="${song.id}" data-index="${index}" data-category="${song.category}">
+            <span class="song-number">${String(index + 1).padStart(2, '0')}</span>
+            <span class="song-title-block"><strong>${song.title}</strong></span>
+            <span class="song-play-count" data-count-id="${song.id}">播放 0 次</span>
+            <span class="song-duration">${formatTime(song.duration)}</span>
+            <span class="song-play-button" aria-hidden="true"><svg><use href="#icon-play"></use></svg></span>
+          </button>`).join('')}</div>
+      </section>
+    ` : '';
+    const otherHtml = visible.filter((group) => !['animation-wow', 'animation-andy', 'animation-heinemann'].includes(group.id)).map((group) => {
       const rows = animationSongs(group).map((song, index) => `
         <button class="song-row" type="button" data-song-id="${song.id}" data-index="${index}" data-category="${song.category}">
           <span class="song-number">${String(index + 1).padStart(2, '0')}</span>
@@ -732,7 +764,7 @@
         </section>
       `;
     }).join('');
-    els.playlistGroups.innerHTML = wowHtml + andyHtml + otherHtml;
+    els.playlistGroups.innerHTML = wowHtml + andyHtml + heinemannHtml + otherHtml;
     els.playlistGroups.querySelectorAll('[data-wow-level]').forEach((button) => {
       button.addEventListener('click', () => {
         activeWowLevel = button.dataset.wowLevel;
@@ -754,6 +786,14 @@
     els.playlistGroups.querySelectorAll('[data-andy-level]').forEach((button) => {
       button.addEventListener('click', () => {
         activeAndyLevel = button.dataset.andyLevel;
+        playbackQueueIds = null;
+        playbackQueueKind = null;
+        renderAnimationPlaylist();
+      });
+    });
+    els.playlistGroups.querySelectorAll('[data-heinemann-level]').forEach((button) => {
+      button.addEventListener('click', () => {
+        activeHeinemannLevel = button.dataset.heinemannLevel;
         playbackQueueIds = null;
         playbackQueueKind = null;
         renderAnimationPlaylist();
@@ -1197,6 +1237,7 @@
     activeWowLevel = 'wow-yellow';
     activeWowKind = 'all';
     activeAndyLevel = 'andy-1';
+    activeHeinemannLevel = 'heinemann-gk2';
     syncCurrentQueueIfNeeded();
     document.querySelectorAll('.tab-button').forEach((button) => {
       const active = button.dataset.tab === tabId;
@@ -1240,7 +1281,8 @@
       song.file.includes('/nursery/') ||
       song.file.includes('/sss-checkin/') ||
       song.file.includes('/andy/') ||
-      song.file.includes('/biscuit/')
+      song.file.includes('/biscuit/') ||
+      song.file.includes('/heinemann/')
     ));
     // Tencent COS is the primary media origin. Same-site and GitHub raw files
     // remain as automatic fallbacks if a cloud request fails.
