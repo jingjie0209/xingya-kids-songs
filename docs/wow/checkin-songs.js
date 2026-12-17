@@ -132,8 +132,16 @@ window.SSS_CHECKIN_EXTRA_SONGS = [
     "title": "A Sailor Went To Sea",
     "zh": "水手出海去",
     "category": "world",
-    "duration": 200.881633,
-    "file": "media/audio/sss-checkin/a-sailor-went-to-sea.mp3"
+    "duration": 66.576,
+    "file": "media/audio/sss-checkin/a-sailor-went-to-sea-song1.m4a"
+  },
+  {
+    "id": "checkin-whats-in-the-sea",
+    "title": "What's in the sea",
+    "zh": "海里有什么 · 童谣绘本故事",
+    "category": "world",
+    "duration": 114.011,
+    "file": "media/audio/sss-checkin/whats-in-the-sea.m4a"
   },
   {
     "id": "checkin-baby-shark",
@@ -626,19 +634,19 @@ window.SSS_CHECKIN_PLAN_WEEKS = [
   },
   {
     "week": 15,
-    "theme": "海洋主题：水手与鲨鱼",
+    "theme": "海洋主题：水手与海洋",
     "songs": [
       {
-        "sourceId": "plan-w14-01",
+        "sourceId": "plan-w15-01",
         "title": "A Sailor Went To Sea",
         "no": 1,
         "songId": "checkin-a-sailor-went-to-sea"
       },
       {
-        "sourceId": "plan-w14-02",
-        "title": "Baby Shark",
+        "sourceId": "plan-w15-02",
+        "title": "What's in the sea",
         "no": 2,
-        "songId": "checkin-baby-shark"
+        "songId": "checkin-whats-in-the-sea"
       }
     ]
   },
