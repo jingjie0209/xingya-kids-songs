@@ -18,6 +18,7 @@
   ];
   const wowCategoryIds = [
     'wow-yellow', 'wow-blue', 'wow-red', 'wow-green', 'wow-orange',
+    'wow-bronze', 'wow-silver', 'wow-gold',
   ];
   const animationCategoryIds = [
     ...wowCategoryIds,
@@ -638,11 +639,16 @@
   }
 
   function renderWowLevelTabs() {
+    const wowSeasonNo = (id) => {
+      const order = ['wow-yellow','wow-blue','wow-red','wow-green','wow-orange','wow-bronze','wow-silver','wow-gold'];
+      const i = order.indexOf(id);
+      return i >= 0 ? `第${i + 1}季 ` : '';
+    };
     const levels = categories
       .filter((category) => category.id.startsWith('wow-'))
       .map((category) => ({
         id: category.id,
-        name: category.name.replace('Wow! ', ''),
+        name: wowSeasonNo(category.id) + category.name.replace('Wow! ', ''),
         note: category.note.replace('分级课程音频', ''),
         age: `${(category.english || '').split(' ').slice(1).join(' ')}岁`
       }));
@@ -1296,6 +1302,8 @@
   let audioSources = [];
   let audioSourceIndex = 0;
   let wantsPlayback = false;
+  let userPaused = false;              // [PATCH] true only when the user tapped pause
+  let resumeCheckTimer = null;         // [PATCH] watchdog for stalled playback
 
   function prepareAudioSource(song, preservePosition = false) {
     const oldPosition = preservePosition ? audio.currentTime : 0;
@@ -1317,20 +1325,13 @@
     // first to avoid a failed cloud request before playback.
     // Andy tracks are deployed same-site as M4A. Prefer that copy so mobile
     // playback and lock-screen handoff never wait on a failing cloud URL.
-    const siteAudioFirst = Boolean(siteSource && (
-      song.file.includes('/nursery/') ||
-      song.file.includes('/sss-checkin/') ||
-      song.file.includes('/andy/') ||
-      song.file.includes('/biscuit/') ||
-      song.file.includes('/heinemann/') ||
-      song.file.includes('/raz/')
-    ));
+    // [PATCH] COS-first for every track; same-site/GitHub raw are fallbacks only.
+    const siteAudioFirst = false;
     // Tencent COS is the primary media origin. Same-site and GitHub raw files
     // remain as automatic fallbacks if a cloud request fails.
     audioSources = [
-      siteAudioFirst ? siteSource : null,
-      siteAudioFirst ? null : COS_AUDIO_BASE + originalFile,
-      siteAudioFirst ? COS_AUDIO_BASE + originalFile : siteSource,
+      COS_AUDIO_BASE + originalFile,
+      siteSource,
       GITHUB_AUDIO_BASE + originalFile,
     ].filter((source, index, list) => source && list.indexOf(source) === index);
     audioSourceIndex = 0;
@@ -1378,6 +1379,7 @@
     if (!currentSongId && songs.length) loadSong(songs[0].id, { autoplay: false });
     if (audio.paused) {
       wantsPlayback = true;
+      userPaused = false;              // [PATCH]
       const duration = Number.isFinite(audio.duration) ? audio.duration : (currentSong()?.duration || 0);
       if (audio.ended || (duration && audio.currentTime >= duration - 0.12)) {
         audio.currentTime = 0;
@@ -1388,6 +1390,7 @@
       });
     } else {
       wantsPlayback = false;
+      userPaused = true;               // [PATCH] explicit user pause
       audio.pause();
     }
   }
@@ -1550,20 +1553,59 @@
     updatePlaybackButtons();
   });
   audio.addEventListener('pause', () => {
-    if (!audio.ended) wantsPlayback = false;
+    // [PATCH] Browser may pause on buffer/tab switch. Keep the intent to play
+    // unless the user explicitly paused, so auto-resume can bring it back.
+    if (!audio.ended && userPaused) wantsPlayback = false;
     updateAfterPause();
   });
   audio.addEventListener('seeking', () => {
     flushPlayTime();
     updateProgressUI();
   });
+  // [PATCH] Auto-resume helper: resume a browser-interrupted playback once
+  // enough data is buffered, as long as the user did not explicitly pause.
+  function autoResumeIfWanted() {
+    if (wantsPlayback && !userPaused && audio.paused && !audio.ended && audio.readyState >= 2) {
+      const pos = audio.currentTime;
+      audio.play().then(() => {
+        if (Number.isFinite(pos) && pos > 0 && Math.abs(audio.currentTime - pos) > 1) {
+          audio.currentTime = pos;
+        }
+      }).catch(() => {});
+    }
+  }
+  function scheduleResumeCheck() {
+    if (resumeCheckTimer) return;
+    resumeCheckTimer = window.setInterval(() => {
+      if (!wantsPlayback || userPaused || !audio.paused || audio.ended) {
+        window.clearInterval(resumeCheckTimer);
+        resumeCheckTimer = null;
+        return;
+      }
+      if (audio.readyState >= 2) {
+        autoResumeIfWanted();
+        window.clearInterval(resumeCheckTimer);
+        resumeCheckTimer = null;
+      }
+    }, 1000);
+  }
   audio.addEventListener('waiting', () => {
     flushPlayTime();
     updateProgressUI();
+    scheduleResumeCheck();              // [PATCH]
   });
   audio.addEventListener('stalled', () => {
     flushPlayTime();
     updateProgressUI();
+    scheduleResumeCheck();              // [PATCH]
+  });
+  audio.addEventListener('canplay', autoResumeIfWanted);  // [PATCH]
+  audio.addEventListener('playing', () => {               // [PATCH] clear watchdog once actually playing
+    userPaused = false;
+    if (resumeCheckTimer) { window.clearInterval(resumeCheckTimer); resumeCheckTimer = null; }
+  });
+  document.addEventListener('visibilitychange', () => {   // [PATCH] resume on returning to the tab
+    if (!document.hidden) autoResumeIfWanted();
   });
 
   audio.addEventListener('error', () => {
