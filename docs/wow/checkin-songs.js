@@ -286,6 +286,14 @@ window.SSS_CHECKIN_EXTRA_SONGS = [
     "category": "holidays",
     "duration": 127.38322,
     "file": "media/audio/sss-checkin/jingle-bells.m4a"
+  },
+  {
+    "id": "checkin-jingle-bells-video",
+    "title": "Jingle Bells (视频版)",
+    "zh": "铃儿响叮当 · 视频版",
+    "category": "holidays",
+    "duration": 227.37,
+    "file": "media/audio/sss-checkin/jingle-bells-video.m4a"
   }
 ];
 
@@ -605,6 +613,12 @@ window.SSS_CHECKIN_PLAN_WEEKS = [
         "title": "Jingle Bells",
         "no": 2,
         "songId": "checkin-jingle-bells"
+      },
+      {
+        "sourceId": "plan-w11x-03",
+        "title": "Jingle Bells (视频版)",
+        "no": 3,
+        "songId": "checkin-jingle-bells-video"
       }
     ]
   },
