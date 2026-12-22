@@ -302,6 +302,14 @@ window.SSS_CHECKIN_EXTRA_SONGS = [
     "category": "world",
     "duration": 111.03,
     "file": "media/audio/sss-checkin/the-jellyfish.m4a"
+  },
+  {
+    "id": "checkin-dumplings",
+    "title": "Dumplings",
+    "zh": "饺子 · 宝宝包水饺",
+    "category": "food",
+    "duration": 40.01,
+    "file": "media/audio/sss-checkin/dumplings.m4a"
   }
 ];
 
@@ -549,6 +557,12 @@ window.SSS_CHECKIN_PLAN_WEEKS = [
         "title": "Who Took The Cookie",
         "no": 5,
         "songId": "checkin-who-took-cookie"
+      },
+      {
+        "sourceId": "plan-w7-06",
+        "title": "Dumplings",
+        "no": 6,
+        "songId": "checkin-dumplings"
       }
     ]
   },
