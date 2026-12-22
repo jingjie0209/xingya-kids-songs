@@ -308,8 +308,8 @@ window.SSS_CHECKIN_EXTRA_SONGS = [
     "title": "Dumplings",
     "zh": "饺子 · 宝宝包水饺",
     "category": "food",
-    "duration": 40.01,
-    "file": "media/audio/sss-checkin/dumplings.m4a"
+    "duration": 78.81,
+    "file": "media/audio/sss-checkin/dumplings-reading.m4a"
   }
 ];
 
