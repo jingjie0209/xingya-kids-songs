@@ -294,6 +294,14 @@ window.SSS_CHECKIN_EXTRA_SONGS = [
     "category": "holidays",
     "duration": 227.37,
     "file": "media/audio/sss-checkin/jingle-bells-video.m4a"
+  },
+  {
+    "id": "checkin-the-jellyfish",
+    "title": "The Jellyfish",
+    "zh": "水母",
+    "category": "world",
+    "duration": 111.03,
+    "file": "media/audio/sss-checkin/the-jellyfish.m4a"
   }
 ];
 
@@ -661,6 +669,12 @@ window.SSS_CHECKIN_PLAN_WEEKS = [
         "title": "What's in the sea",
         "no": 2,
         "songId": "checkin-whats-in-the-sea"
+      },
+      {
+        "sourceId": "plan-w15-03",
+        "title": "The Jellyfish",
+        "no": 3,
+        "songId": "checkin-the-jellyfish"
       }
     ]
   },
