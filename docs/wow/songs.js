@@ -1142,7 +1142,7 @@ window.SONGS = [
   },
   {
     "id": "wow-yellow-001",
-    "title": "Wow!Yellow Unit 1 hello video_story",
+    "title": "Unit 1 · 问候与自我介绍 · hello",
     "zh": "黄色（3-4岁）",
     "category": "wow-yellow",
     "duration": 234.888,
@@ -1150,7 +1150,7 @@ window.SONGS = [
   },
   {
     "id": "wow-yellow-002",
-    "title": "Wow!Yellow Unit 1 hello video_song1",
+    "title": "Unit 1 · 问候与自我介绍 · song1",
     "zh": "黄色（3-4岁）",
     "category": "wow-yellow",
     "duration": 105.216,
@@ -1158,7 +1158,7 @@ window.SONGS = [
   },
   {
     "id": "wow-yellow-003",
-    "title": "Wow!Yellow Unit 1 hello video_song2",
+    "title": "Unit 1 · 问候与自我介绍 · song2",
     "zh": "黄色（3-4岁）",
     "category": "wow-yellow",
     "duration": 69.288,
@@ -1166,7 +1166,7 @@ window.SONGS = [
   },
   {
     "id": "wow-yellow-004",
-    "title": "Wow!Yellow Unit 2 colour video_story",
+    "title": "Unit 2 · 颜色 · colour",
     "zh": "黄色（3-4岁）",
     "category": "wow-yellow",
     "duration": 232.344,
@@ -1174,7 +1174,7 @@ window.SONGS = [
   },
   {
     "id": "wow-yellow-005",
-    "title": "Wow!Yellow Unit 2 colour video_song",
+    "title": "Unit 2 · 颜色 · song1",
     "zh": "黄色（3-4岁）",
     "category": "wow-yellow",
     "duration": 151.968,
@@ -1182,7 +1182,7 @@ window.SONGS = [
   },
   {
     "id": "wow-yellow-006",
-    "title": "Wow!Yellow Unit 3 garden - part 1 video_story",
+    "title": "Unit 3 · Part 1 · 房间与房子 · garden / house",
     "zh": "黄色（3-4岁）",
     "category": "wow-yellow",
     "duration": 286.32,
@@ -1190,7 +1190,7 @@ window.SONGS = [
   },
   {
     "id": "wow-yellow-007",
-    "title": "Wow!Yellow Unit 3 garden - part 1 video_song",
+    "title": "Unit 3 · Part 1 · 房间与房子 · song1",
     "zh": "黄色（3-4岁）",
     "category": "wow-yellow",
     "duration": 93.84,
@@ -1198,7 +1198,7 @@ window.SONGS = [
   },
   {
     "id": "wow-yellow-008",
-    "title": "Wow!Yellow Unit 3 garden - part 2 video_story",
+    "title": "Unit 3 · Part 2 · 房间与房子 · garden / house",
     "zh": "黄色（3-4岁）",
     "category": "wow-yellow",
     "duration": 291.12,
@@ -1206,7 +1206,7 @@ window.SONGS = [
   },
   {
     "id": "wow-yellow-009",
-    "title": "Wow!Yellow Unit 3 garden - part 2 video_song",
+    "title": "Unit 3 · Part 2 · 房间与房子 · song1",
     "zh": "黄色（3-4岁）",
     "category": "wow-yellow",
     "duration": 90.36,
@@ -1214,7 +1214,7 @@ window.SONGS = [
   },
   {
     "id": "wow-yellow-010",
-    "title": "Wow!Yellow Unit 4 toys- part 1 video_story",
+    "title": "Unit 4 · Part 1 · 玩具 · toys",
     "zh": "黄色（3-4岁）",
     "category": "wow-yellow",
     "duration": 233.088,
@@ -1222,7 +1222,7 @@ window.SONGS = [
   },
   {
     "id": "wow-yellow-011",
-    "title": "Wow!Yellow Unit 4 toys- part 1 video_song",
+    "title": "Unit 4 · Part 1 · 玩具 · song1",
     "zh": "黄色（3-4岁）",
     "category": "wow-yellow",
     "duration": 76.08,
@@ -1230,7 +1230,7 @@ window.SONGS = [
   },
   {
     "id": "wow-yellow-012",
-    "title": "Wow!Yellow Unit 4 'toys' - part 2 video_story",
+    "title": "Unit 4 · Part 2 · 玩具 · toys",
     "zh": "黄色（3-4岁）",
     "category": "wow-yellow",
     "duration": 306,
@@ -1238,7 +1238,7 @@ window.SONGS = [
   },
   {
     "id": "wow-yellow-013",
-    "title": "Wow!Yellow Unit 4 'toys' - part 2 video_song",
+    "title": "Unit 4 · Part 2 · 玩具 · song1",
     "zh": "黄色（3-4岁）",
     "category": "wow-yellow",
     "duration": 76.056,
@@ -1246,7 +1246,7 @@ window.SONGS = [
   },
   {
     "id": "wow-yellow-014",
-    "title": "Wow!Yellow Unit 5 'body' - part 1 video_story",
+    "title": "Unit 5 · Part 1 · 身体 · body / actions",
     "zh": "黄色（3-4岁）",
     "category": "wow-yellow",
     "duration": 268.608,
@@ -1254,7 +1254,7 @@ window.SONGS = [
   },
   {
     "id": "wow-yellow-015",
-    "title": "Wow!Yellow Unit 5 'body' - part 1 video_song",
+    "title": "Unit 5 · Part 1 · 身体 · song1",
     "zh": "黄色（3-4岁）",
     "category": "wow-yellow",
     "duration": 92.688,
@@ -1262,7 +1262,7 @@ window.SONGS = [
   },
   {
     "id": "wow-yellow-016",
-    "title": "Wow!Yellow Unit 5 'body' - part 2 video_story",
+    "title": "Unit 5 · Part 2 · 身体 · body / actions",
     "zh": "黄色（3-4岁）",
     "category": "wow-yellow",
     "duration": 253.464,
@@ -1270,7 +1270,7 @@ window.SONGS = [
   },
   {
     "id": "wow-yellow-017",
-    "title": "Wow!Yellow Unit 5 'body' - part 2 video_song",
+    "title": "Unit 5 · Part 2 · 身体 · song1",
     "zh": "黄色（3-4岁）",
     "category": "wow-yellow",
     "duration": 92.928,
@@ -1278,7 +1278,7 @@ window.SONGS = [
   },
   {
     "id": "wow-yellow-018",
-    "title": "Wow!Yellow Unit 6 'food' - part 1 video_story",
+    "title": "Unit 6 · Part 1 · 食物与餐饮 · food",
     "zh": "黄色（3-4岁）",
     "category": "wow-yellow",
     "duration": 284.52,
@@ -1286,7 +1286,7 @@ window.SONGS = [
   },
   {
     "id": "wow-yellow-019",
-    "title": "Wow!Yellow Unit 6 'food' - part 1 video_song",
+    "title": "Unit 6 · Part 1 · 食物与餐饮 · song1",
     "zh": "黄色（3-4岁）",
     "category": "wow-yellow",
     "duration": 154.992,
@@ -1294,7 +1294,7 @@ window.SONGS = [
   },
   {
     "id": "wow-yellow-020",
-    "title": "Wow!Yellow Unit 6 'food' - part 2 video_story_6_2",
+    "title": "Unit 6 · Part 2 · 食物与餐饮 · food",
     "zh": "黄色（3-4岁）",
     "category": "wow-yellow",
     "duration": 240.36,
@@ -1302,7 +1302,7 @@ window.SONGS = [
   },
   {
     "id": "wow-yellow-021",
-    "title": "Wow!Yellow Unit 6 'food' - part 2 video_song_6_2",
+    "title": "Unit 6 · Part 2 · 食物与餐饮 · song1",
     "zh": "黄色（3-4岁）",
     "category": "wow-yellow",
     "duration": 148.56,
@@ -1310,7 +1310,7 @@ window.SONGS = [
   },
   {
     "id": "wow-yellow-022",
-    "title": "Wow!Yellow Unit 7 'bugs' - part 1 video_story_7_1",
+    "title": "Unit 7 · Part 1 · 农场动物与宠物 · ladybird, snail, bee",
     "zh": "黄色（3-4岁）",
     "category": "wow-yellow",
     "duration": 293.568,
@@ -1318,7 +1318,7 @@ window.SONGS = [
   },
   {
     "id": "wow-yellow-023",
-    "title": "Wow!Yellow Unit 7 'bugs' - part 1 video_song_7_1",
+    "title": "Unit 7 · Part 1 · 农场动物与宠物 · song1",
     "zh": "黄色（3-4岁）",
     "category": "wow-yellow",
     "duration": 74.856,
@@ -1326,7 +1326,7 @@ window.SONGS = [
   },
   {
     "id": "wow-yellow-024",
-    "title": "Wow!Yellow Unit 7 bugs - part 2 video_story_7_2",
+    "title": "Unit 7 · Part 2 · 农场动物与宠物 · butterfly, worm, frog",
     "zh": "黄色（3-4岁）",
     "category": "wow-yellow",
     "duration": 259.728,
@@ -1334,7 +1334,7 @@ window.SONGS = [
   },
   {
     "id": "wow-yellow-025",
-    "title": "Wow!Yellow Unit 7 bugs - part 2 video_song_7_2",
+    "title": "Unit 7 · Part 2 · 农场动物与宠物 · song1",
     "zh": "黄色（3-4岁）",
     "category": "wow-yellow",
     "duration": 72.336,
@@ -1342,7 +1342,7 @@ window.SONGS = [
   },
   {
     "id": "wow-yellow-026",
-    "title": "Wow!Yellow Unit 8 'feelings' - part 1 video_story_8_1",
+    "title": "Unit 8 · Part 1 · 情绪与感受 · feelings",
     "zh": "黄色（3-4岁）",
     "category": "wow-yellow",
     "duration": 213.768,
@@ -1350,7 +1350,7 @@ window.SONGS = [
   },
   {
     "id": "wow-yellow-027",
-    "title": "Wow!Yellow Unit 8 'feelings' - part 1 video_song_8_1",
+    "title": "Unit 8 · Part 1 · 情绪与感受 · song1",
     "zh": "黄色（3-4岁）",
     "category": "wow-yellow",
     "duration": 88.752,
@@ -1358,7 +1358,7 @@ window.SONGS = [
   },
   {
     "id": "wow-yellow-028",
-    "title": "Wow!Yellow Unit 8 'feelings' - part 2 video_story_8_2",
+    "title": "Unit 8 · Part 2 · 情绪与感受 · feelings",
     "zh": "黄色（3-4岁）",
     "category": "wow-yellow",
     "duration": 287.568,
@@ -1366,7 +1366,7 @@ window.SONGS = [
   },
   {
     "id": "wow-yellow-029",
-    "title": "Wow!Yellow Unit 8 'feelings' - part 2 video_song_8_2",
+    "title": "Unit 8 · Part 2 · 情绪与感受 · song1",
     "zh": "黄色（3-4岁）",
     "category": "wow-yellow",
     "duration": 91.008,
@@ -1374,7 +1374,7 @@ window.SONGS = [
   },
   {
     "id": "wow-yellow-030",
-    "title": "Wow!Yellow Unit 9 'clothes' - part 1 video_story_9_1",
+    "title": "Unit 9 · Part 1 · 衣服 · clothes",
     "zh": "黄色（3-4岁）",
     "category": "wow-yellow",
     "duration": 314.328,
@@ -1382,7 +1382,7 @@ window.SONGS = [
   },
   {
     "id": "wow-yellow-031",
-    "title": "Wow!Yellow Unit 9 'clothes' - part 1 video_song_9_1",
+    "title": "Unit 9 · Part 1 · 衣服 · song1",
     "zh": "黄色（3-4岁）",
     "category": "wow-yellow",
     "duration": 86.208,
@@ -1390,7 +1390,7 @@ window.SONGS = [
   },
   {
     "id": "wow-yellow-032",
-    "title": "Wow!Yellow Unit 9 'clothes' - part 2 video_story_9_2",
+    "title": "Unit 9 · Part 2 · 衣服 · clothes",
     "zh": "黄色（3-4岁）",
     "category": "wow-yellow",
     "duration": 273.12,
@@ -1398,7 +1398,7 @@ window.SONGS = [
   },
   {
     "id": "wow-yellow-033",
-    "title": "Wow!Yellow Unit 9 'clothes' - part 2 video_song_9_2",
+    "title": "Unit 9 · Part 2 · 衣服 · song1",
     "zh": "黄色（3-4岁）",
     "category": "wow-yellow",
     "duration": 90.36,
@@ -1406,7 +1406,7 @@ window.SONGS = [
   },
   {
     "id": "wow-blue-001",
-    "title": "Wow!Blue - Unit 1 story",
+    "title": "Unit 1 · 问候与自我介绍 · hello",
     "zh": "蓝色（4-6岁）",
     "category": "wow-blue",
     "duration": 228.288,
@@ -1414,7 +1414,7 @@ window.SONGS = [
   },
   {
     "id": "wow-blue-002",
-    "title": "Wow!Blue - Unit 1 song1",
+    "title": "Unit 1 · 问候与自我介绍 · song1",
     "zh": "蓝色（4-6岁）",
     "category": "wow-blue",
     "duration": 72.36,
@@ -1422,7 +1422,7 @@ window.SONGS = [
   },
   {
     "id": "wow-blue-003",
-    "title": "Wow!Blue - Unit 1 song2",
+    "title": "Unit 1 · 问候与自我介绍 · song2",
     "zh": "蓝色（4-6岁）",
     "category": "wow-blue",
     "duration": 85.776,
@@ -1430,7 +1430,7 @@ window.SONGS = [
   },
   {
     "id": "wow-blue-004",
-    "title": "Wow!Blue - Unit 2 story",
+    "title": "Unit 2 · 颜色 · colors",
     "zh": "蓝色（4-6岁）",
     "category": "wow-blue",
     "duration": 377.76,
@@ -1438,7 +1438,7 @@ window.SONGS = [
   },
   {
     "id": "wow-blue-005",
-    "title": "Wow!Blue - Unit 2 song",
+    "title": "Unit 2 · 颜色 · song1",
     "zh": "蓝色（4-6岁）",
     "category": "wow-blue",
     "duration": 143.76,
@@ -1446,7 +1446,7 @@ window.SONGS = [
   },
   {
     "id": "wow-blue-006",
-    "title": "Wow!Blue - Unit 3 - part 1 story",
+    "title": "Unit 3 · Part 1 · 学校用品与场所 · bag, book",
     "zh": "蓝色（4-6岁）",
     "category": "wow-blue",
     "duration": 244.968,
@@ -1454,7 +1454,7 @@ window.SONGS = [
   },
   {
     "id": "wow-blue-007",
-    "title": "Wow!Blue - Unit 3 - part 1 song",
+    "title": "Unit 3 · Part 1 · 学校用品与场所 · song1",
     "zh": "蓝色（4-6岁）",
     "category": "wow-blue",
     "duration": 151.704,
@@ -1462,7 +1462,7 @@ window.SONGS = [
   },
   {
     "id": "wow-blue-008",
-    "title": "Wow!Blue - Unit 3 - part 2 story",
+    "title": "Unit 3 · Part 2 · 房间与房子 · house / rooms",
     "zh": "蓝色（4-6岁）",
     "category": "wow-blue",
     "duration": 242.592,
@@ -1470,7 +1470,7 @@ window.SONGS = [
   },
   {
     "id": "wow-blue-009",
-    "title": "Wow!Blue - Unit 3 - part 2 song",
+    "title": "Unit 3 · Part 2 · 房间与房子 · song1",
     "zh": "蓝色（4-6岁）",
     "category": "wow-blue",
     "duration": 133.272,
@@ -1478,7 +1478,7 @@ window.SONGS = [
   },
   {
     "id": "wow-blue-010",
-    "title": "Wow!Blue - Unit 4 - part 1 story",
+    "title": "Unit 4 · Part 1 · 玩具 · toys / birthday",
     "zh": "蓝色（4-6岁）",
     "category": "wow-blue",
     "duration": 267.864,
@@ -1486,7 +1486,7 @@ window.SONGS = [
   },
   {
     "id": "wow-blue-011",
-    "title": "Wow!Blue - Unit 4 - part 1 song",
+    "title": "Unit 4 · Part 1 · 玩具 · song1",
     "zh": "蓝色（4-6岁）",
     "category": "wow-blue",
     "duration": 90.768,
@@ -1494,7 +1494,7 @@ window.SONGS = [
   },
   {
     "id": "wow-blue-012",
-    "title": "Wow!Blue - Unit 4 - part 2 story",
+    "title": "Unit 4 · Part 2 · 玩具 · toys / birthday",
     "zh": "蓝色（4-6岁）",
     "category": "wow-blue",
     "duration": 355.416,
@@ -1502,7 +1502,7 @@ window.SONGS = [
   },
   {
     "id": "wow-blue-013",
-    "title": "Wow!Blue - Unit 4 - part 2 song",
+    "title": "Unit 4 · Part 2 · 玩具 · song1",
     "zh": "蓝色（4-6岁）",
     "category": "wow-blue",
     "duration": 92.448,
@@ -1510,7 +1510,7 @@ window.SONGS = [
   },
   {
     "id": "wow-blue-014",
-    "title": "Wow!Blue - Unit 5 - part 1 story_5_1",
+    "title": "Unit 5 · Part 1 · 身体 · body parts",
     "zh": "蓝色（4-6岁）",
     "category": "wow-blue",
     "duration": 209.616,
@@ -1518,7 +1518,7 @@ window.SONGS = [
   },
   {
     "id": "wow-blue-015",
-    "title": "Wow!Blue - Unit 5 - part 1 song_5_1",
+    "title": "Unit 5 · Part 1 · 身体 · song1",
     "zh": "蓝色（4-6岁）",
     "category": "wow-blue",
     "duration": 119.832,
@@ -1526,7 +1526,7 @@ window.SONGS = [
   },
   {
     "id": "wow-blue-016",
-    "title": "Wow!Blue - Unit 5 - part 2 story_5_2",
+    "title": "Unit 5 · Part 2 · 身体 · body parts",
     "zh": "蓝色（4-6岁）",
     "category": "wow-blue",
     "duration": 336.024,
@@ -1534,7 +1534,7 @@ window.SONGS = [
   },
   {
     "id": "wow-blue-017",
-    "title": "Wow!Blue - Unit 5 - part 2 song_5_2",
+    "title": "Unit 5 · Part 2 · 身体 · song1",
     "zh": "蓝色（4-6岁）",
     "category": "wow-blue",
     "duration": 116.328,
@@ -1542,7 +1542,7 @@ window.SONGS = [
   },
   {
     "id": "wow-blue-018",
-    "title": "Wow!Blue - Unit 6 - part 1 story_6_1",
+    "title": "Unit 6 · Part 1 · 食物与餐饮 · food / snacks",
     "zh": "蓝色（4-6岁）",
     "category": "wow-blue",
     "duration": 347.4,
@@ -1550,7 +1550,7 @@ window.SONGS = [
   },
   {
     "id": "wow-blue-019",
-    "title": "Wow!Blue - Unit 6 - part 1 song_6_1",
+    "title": "Unit 6 · Part 1 · 食物与餐饮 · song1",
     "zh": "蓝色（4-6岁）",
     "category": "wow-blue",
     "duration": 124.632,
@@ -1558,7 +1558,7 @@ window.SONGS = [
   },
   {
     "id": "wow-blue-020",
-    "title": "Wow!Blue - Unit 6 - part 2 story_6_2",
+    "title": "Unit 6 · Part 2 · 食物与餐饮 · food / snacks",
     "zh": "蓝色（4-6岁）",
     "category": "wow-blue",
     "duration": 288.648,
@@ -1566,7 +1566,7 @@ window.SONGS = [
   },
   {
     "id": "wow-blue-021",
-    "title": "Wow!Blue - Unit 6 - part 2 song_6_2",
+    "title": "Unit 6 · Part 2 · 食物与餐饮 · song1",
     "zh": "蓝色（4-6岁）",
     "category": "wow-blue",
     "duration": 127.008,
@@ -1574,7 +1574,7 @@ window.SONGS = [
   },
   {
     "id": "wow-blue-022",
-    "title": "Wow!Blue - Unit 7 - part 1 story_7_1",
+    "title": "Unit 7 · Part 1 · 农场动物与宠物 · dog, cat, fish, frog",
     "zh": "蓝色（4-6岁）",
     "category": "wow-blue",
     "duration": 395.952,
@@ -1582,7 +1582,7 @@ window.SONGS = [
   },
   {
     "id": "wow-blue-023",
-    "title": "Wow!Blue - Unit 7 - part 1 song_7_1",
+    "title": "Unit 7 · Part 1 · 农场动物与宠物 · song1",
     "zh": "蓝色（4-6岁）",
     "category": "wow-blue",
     "duration": 149.592,
@@ -1590,7 +1590,7 @@ window.SONGS = [
   },
   {
     "id": "wow-blue-024",
-    "title": "Wow!Blue - Unit 7 - part 2 story_7_2",
+    "title": "Unit 7 · Part 2 · 农场动物与宠物 · dog, cat, fish, frog",
     "zh": "蓝色（4-6岁）",
     "category": "wow-blue",
     "duration": 259.992,
@@ -1598,7 +1598,7 @@ window.SONGS = [
   },
   {
     "id": "wow-blue-025",
-    "title": "Wow!Blue - Unit 7 - part 2 song_7_2",
+    "title": "Unit 7 · Part 2 · 农场动物与宠物 · song1",
     "zh": "蓝色（4-6岁）",
     "category": "wow-blue",
     "duration": 148.248,
@@ -1606,7 +1606,7 @@ window.SONGS = [
   },
   {
     "id": "wow-blue-026",
-    "title": "Wow!Blue - Unit 8 - part 1 story_8_1",
+    "title": "Unit 8 · Part 1 · 情绪与感受 · feelings",
     "zh": "蓝色（4-6岁）",
     "category": "wow-blue",
     "duration": 283.488,
@@ -1614,7 +1614,7 @@ window.SONGS = [
   },
   {
     "id": "wow-blue-027",
-    "title": "Wow!Blue - Unit 8 - part 1 song_8_1",
+    "title": "Unit 8 · Part 1 · 情绪与感受 · song1",
     "zh": "蓝色（4-6岁）",
     "category": "wow-blue",
     "duration": 117.528,
@@ -1622,7 +1622,7 @@ window.SONGS = [
   },
   {
     "id": "wow-blue-028",
-    "title": "Wow!Blue - Unit 8 - part 2 story_8_2",
+    "title": "Unit 8 · Part 2 · 情绪与感受 · feelings",
     "zh": "蓝色（4-6岁）",
     "category": "wow-blue",
     "duration": 359.472,
@@ -1630,7 +1630,7 @@ window.SONGS = [
   },
   {
     "id": "wow-blue-029",
-    "title": "Wow!Blue - Unit 8 - part 2 song_8_2",
+    "title": "Unit 8 · Part 2 · 情绪与感受 · song1",
     "zh": "蓝色（4-6岁）",
     "category": "wow-blue",
     "duration": 115.992,
@@ -1638,7 +1638,7 @@ window.SONGS = [
   },
   {
     "id": "wow-blue-030",
-    "title": "Wow!Blue - Unit 9 - part 1 story_9_1",
+    "title": "Unit 9 · Part 1 · 衣服 · clothes",
     "zh": "蓝色（4-6岁）",
     "category": "wow-blue",
     "duration": 332.232,
@@ -1646,7 +1646,7 @@ window.SONGS = [
   },
   {
     "id": "wow-blue-031",
-    "title": "Wow!Blue - Unit 9 - part 1 song_9_1",
+    "title": "Unit 9 · Part 1 · 衣服 · song1",
     "zh": "蓝色（4-6岁）",
     "category": "wow-blue",
     "duration": 127.296,
@@ -1654,7 +1654,7 @@ window.SONGS = [
   },
   {
     "id": "wow-blue-032",
-    "title": "Wow!Blue - Unit 9 - part 2 story_9_2",
+    "title": "Unit 9 · Part 2 · 衣服 · clothes",
     "zh": "蓝色（4-6岁）",
     "category": "wow-blue",
     "duration": 312.672,
@@ -1662,7 +1662,7 @@ window.SONGS = [
   },
   {
     "id": "wow-blue-033",
-    "title": "Wow!Blue - Unit 9 - part 2 song_9_2",
+    "title": "Unit 9 · Part 2 · 衣服 · song1",
     "zh": "蓝色（4-6岁）",
     "category": "wow-blue",
     "duration": 129.576,
@@ -1670,7 +1670,7 @@ window.SONGS = [
   },
   {
     "id": "wow-red-001",
-    "title": "Wow!Red - Unit 1 'hello' story_1_1",
+    "title": "Unit 1 · 问候与自我介绍 · hello",
     "zh": "红色（5-6岁）",
     "category": "wow-red",
     "duration": 266.64,
@@ -1678,7 +1678,7 @@ window.SONGS = [
   },
   {
     "id": "wow-red-002",
-    "title": "Wow!Red - Unit 1 'hello' song_1_1a",
+    "title": "Unit 1 · 问候与自我介绍 · song1",
     "zh": "红色（5-6岁）",
     "category": "wow-red",
     "duration": 101.568,
@@ -1686,7 +1686,7 @@ window.SONGS = [
   },
   {
     "id": "wow-red-003",
-    "title": "Wow!Red - Unit 1 'hello' song_1_1b",
+    "title": "Unit 1 · 问候与自我介绍 · song2",
     "zh": "红色（5-6岁）",
     "category": "wow-red",
     "duration": 124.632,
@@ -1694,7 +1694,7 @@ window.SONGS = [
   },
   {
     "id": "wow-red-004",
-    "title": "Wow!Red - Unit 2 'colours' story_2_1",
+    "title": "Unit 2 · 颜色 · colours",
     "zh": "红色（5-6岁）",
     "category": "wow-red",
     "duration": 260.376,
@@ -1702,7 +1702,7 @@ window.SONGS = [
   },
   {
     "id": "wow-red-005",
-    "title": "Wow!Red - Unit 2 'colours' song_2_1",
+    "title": "Unit 2 · 颜色 · song1",
     "zh": "红色（5-6岁）",
     "category": "wow-red",
     "duration": 139.992,
@@ -1710,7 +1710,7 @@ window.SONGS = [
   },
   {
     "id": "wow-red-006",
-    "title": "Wow!Red - Unit 3 'at home' - part 1 story_3_1",
+    "title": "Unit 3 · Part 1 · 房间与房子 · at home",
     "zh": "红色（5-6岁）",
     "category": "wow-red",
     "duration": 274.728,
@@ -1718,7 +1718,7 @@ window.SONGS = [
   },
   {
     "id": "wow-red-007",
-    "title": "Wow!Red - Unit 3 'at home' - part 1 song_3_1",
+    "title": "Unit 3 · Part 1 · 房间与房子 · song1",
     "zh": "红色（5-6岁）",
     "category": "wow-red",
     "duration": 133.08,
@@ -1726,7 +1726,7 @@ window.SONGS = [
   },
   {
     "id": "wow-red-008",
-    "title": "Wow!Red - Unit 3 'at home' - part 2 story_3_2",
+    "title": "Unit 3 · Part 2 · 房间与房子 · at home",
     "zh": "红色（5-6岁）",
     "category": "wow-red",
     "duration": 351.84,
@@ -1734,7 +1734,7 @@ window.SONGS = [
   },
   {
     "id": "wow-red-009",
-    "title": "Wow!Red - Unit 3 'at home' - part 2 song_3_2",
+    "title": "Unit 3 · Part 2 · 房间与房子 · song1",
     "zh": "红色（5-6岁）",
     "category": "wow-red",
     "duration": 135.048,
@@ -1742,7 +1742,7 @@ window.SONGS = [
   },
   {
     "id": "wow-red-010",
-    "title": "Wow!Red - Unit 4 'music' - part 1 story_4_1",
+    "title": "Unit 4 · Part 1 · 音乐 · music",
     "zh": "红色（5-6岁）",
     "category": "wow-red",
     "duration": 334.056,
@@ -1750,7 +1750,7 @@ window.SONGS = [
   },
   {
     "id": "wow-red-011",
-    "title": "Wow!Red - Unit 4 'music' - part 1 song_4_1",
+    "title": "Unit 4 · Part 1 · 音乐 · song1",
     "zh": "红色（5-6岁）",
     "category": "wow-red",
     "duration": 155.04,
@@ -1758,7 +1758,7 @@ window.SONGS = [
   },
   {
     "id": "wow-red-012",
-    "title": "Wow!Red - Unit 4 'music' - part 2 story_4_2",
+    "title": "Unit 4 · Part 2 · 音乐 · music",
     "zh": "红色（5-6岁）",
     "category": "wow-red",
     "duration": 254.424,
@@ -1766,7 +1766,7 @@ window.SONGS = [
   },
   {
     "id": "wow-red-013",
-    "title": "Wow!Red - Unit 4 'music' - part 2 song_4_2",
+    "title": "Unit 4 · Part 2 · 音乐 · song1",
     "zh": "红色（5-6岁）",
     "category": "wow-red",
     "duration": 150.408,
@@ -1774,7 +1774,7 @@ window.SONGS = [
   },
   {
     "id": "wow-red-014",
-    "title": "Wow!Red - Unit 5 'face' - part 1 story_5_1",
+    "title": "Unit 5 · Part 1 · 身体 · eyes, ears, mouth, nose",
     "zh": "红色（5-6岁）",
     "category": "wow-red",
     "duration": 342.84,
@@ -1782,7 +1782,7 @@ window.SONGS = [
   },
   {
     "id": "wow-red-015",
-    "title": "Wow!Red - Unit 5 'face' - part 1 song_5_1",
+    "title": "Unit 5 · Part 1 · 身体 · song1",
     "zh": "红色（5-6岁）",
     "category": "wow-red",
     "duration": 145.68,
@@ -1790,7 +1790,7 @@ window.SONGS = [
   },
   {
     "id": "wow-red-016",
-    "title": "Wow!Red - Unit 5 'face' - part 2 story_5_2",
+    "title": "Unit 5 · Part 2 · 身体 · eyes, ears, mouth, nose",
     "zh": "红色（5-6岁）",
     "category": "wow-red",
     "duration": 312.48,
@@ -1798,7 +1798,7 @@ window.SONGS = [
   },
   {
     "id": "wow-red-017",
-    "title": "Wow!Red - Unit 5 'face' - part 2 song_5_2",
+    "title": "Unit 5 · Part 2 · 身体 · song1",
     "zh": "红色（5-6岁）",
     "category": "wow-red",
     "duration": 143.568,
@@ -1806,7 +1806,7 @@ window.SONGS = [
   },
   {
     "id": "wow-red-018",
-    "title": "Wow!Red - Unit 6 'fruit' - part 1 story_6_1",
+    "title": "Unit 6 · Part 1 · 食物与餐饮 · fruit",
     "zh": "红色（5-6岁）",
     "category": "wow-red",
     "duration": 344.448,
@@ -1814,7 +1814,7 @@ window.SONGS = [
   },
   {
     "id": "wow-red-019",
-    "title": "Wow!Red - Unit 6 'fruit' - part 1 song_6_1",
+    "title": "Unit 6 · Part 1 · 食物与餐饮 · song1",
     "zh": "红色（5-6岁）",
     "category": "wow-red",
     "duration": 117.888,
@@ -1822,7 +1822,7 @@ window.SONGS = [
   },
   {
     "id": "wow-red-020",
-    "title": "Wow!Red - Unit 6 'fruit' - part 2 story_6_2",
+    "title": "Unit 6 · Part 2 · 食物与餐饮 · fruit",
     "zh": "红色（5-6岁）",
     "category": "wow-red",
     "duration": 368.28,
@@ -1830,7 +1830,7 @@ window.SONGS = [
   },
   {
     "id": "wow-red-021",
-    "title": "Wow!Red - Unit 6 'fruit' - part 2 song_6_2",
+    "title": "Unit 6 · Part 2 · 食物与餐饮 · song1",
     "zh": "红色（5-6岁）",
     "category": "wow-red",
     "duration": 118.608,
@@ -1838,7 +1838,7 @@ window.SONGS = [
   },
   {
     "id": "wow-red-022",
-    "title": "Wow!Red - Unit 7 'farm' - part 1 story_7_1",
+    "title": "Unit 7 · Part 1 · 农场动物与宠物 · farm animals",
     "zh": "红色（5-6岁）",
     "category": "wow-red",
     "duration": 319.752,
@@ -1846,7 +1846,7 @@ window.SONGS = [
   },
   {
     "id": "wow-red-023",
-    "title": "Wow!Red - Unit 7 'farm' - part 1 song_7_1",
+    "title": "Unit 7 · Part 1 · 农场动物与宠物 · song1",
     "zh": "红色（5-6岁）",
     "category": "wow-red",
     "duration": 210.912,
@@ -1854,7 +1854,7 @@ window.SONGS = [
   },
   {
     "id": "wow-red-024",
-    "title": "Wow!Red - Unit 7 'farm' - part 2 story_7_2",
+    "title": "Unit 7 · Part 2 · 农场动物与宠物 · farm animals",
     "zh": "红色（5-6岁）",
     "category": "wow-red",
     "duration": 333.048,
@@ -1862,7 +1862,7 @@ window.SONGS = [
   },
   {
     "id": "wow-red-025",
-    "title": "Wow!Red - Unit 7 'farm' - part 2 song_7_2",
+    "title": "Unit 7 · Part 2 · 农场动物与宠物 · song1",
     "zh": "红色（5-6岁）",
     "category": "wow-red",
     "duration": 211.872,
@@ -1870,7 +1870,7 @@ window.SONGS = [
   },
   {
     "id": "wow-red-026",
-    "title": "Wow!Red - Unit 8 'feelings' - part 1 story_8_1",
+    "title": "Unit 8 · Part 1 · 情绪与感受 · feelings",
     "zh": "红色（5-6岁）",
     "category": "wow-red",
     "duration": 324.504,
@@ -1878,7 +1878,7 @@ window.SONGS = [
   },
   {
     "id": "wow-red-027",
-    "title": "Wow!Red - Unit 8 'feelings' - part 1 song_8_1",
+    "title": "Unit 8 · Part 1 · 情绪与感受 · song1",
     "zh": "红色（5-6岁）",
     "category": "wow-red",
     "duration": 136.728,
@@ -1886,7 +1886,7 @@ window.SONGS = [
   },
   {
     "id": "wow-red-028",
-    "title": "Wow!Red - Unit 8 'feelings' - part 2 story_8_2",
+    "title": "Unit 8 · Part 2 · 情绪与感受 · feelings",
     "zh": "红色（5-6岁）",
     "category": "wow-red",
     "duration": 383.064,
@@ -1894,7 +1894,7 @@ window.SONGS = [
   },
   {
     "id": "wow-red-029",
-    "title": "Wow!Red - Unit 8 'feelings' - part 2 song_8_2",
+    "title": "Unit 8 · Part 2 · 情绪与感受 · song1",
     "zh": "红色（5-6岁）",
     "category": "wow-red",
     "duration": 131.64,
@@ -1902,7 +1902,7 @@ window.SONGS = [
   },
   {
     "id": "wow-red-030",
-    "title": "Wow!Red - Unit 9 'weather' - part 1 story_9_1",
+    "title": "Unit 9 · 天气与季节 · weather story1",
     "zh": "红色（5-6岁）",
     "category": "wow-red",
     "duration": 345.84,
@@ -1910,7 +1910,7 @@ window.SONGS = [
   },
   {
     "id": "wow-red-031",
-    "title": "Wow!Red - Unit 9 'weather' - part 1 song_9_1",
+    "title": "Unit 9 · 天气与季节 · song1",
     "zh": "红色（5-6岁）",
     "category": "wow-red",
     "duration": 111.384,
@@ -1918,7 +1918,7 @@ window.SONGS = [
   },
   {
     "id": "wow-red-032",
-    "title": "Wow!Red - Unit 9 'weather' - part 1 story_9_2",
+    "title": "Unit 9 · 天气与季节 · weather story2",
     "zh": "红色（5-6岁）",
     "category": "wow-red",
     "duration": 267.36,
@@ -1926,7 +1926,7 @@ window.SONGS = [
   },
   {
     "id": "wow-red-033",
-    "title": "Wow!Red - Unit 9 'weather' - part 1 song_9_2",
+    "title": "Unit 9 · 天气与季节 · song2",
     "zh": "红色（5-6岁）",
     "category": "wow-red",
     "duration": 106.584,
@@ -2734,7 +2734,7 @@ window.SONGS = [
   },
   {
     "id": "wow-green-001",
-    "title": "Wow!Green - Unit 1 story",
+    "title": "Unit 1 · 问候与自我介绍 · greetings / actions",
     "zh": "绿色（6-7岁）",
     "category": "wow-green",
     "duration": 242.76,
@@ -2742,7 +2742,7 @@ window.SONGS = [
   },
   {
     "id": "wow-green-002",
-    "title": "Wow!Green - Unit 1 song",
+    "title": "Unit 1 · 问候与自我介绍 · song1",
     "zh": "绿色（6-7岁）",
     "category": "wow-green",
     "duration": 51.72,
@@ -2750,7 +2750,7 @@ window.SONGS = [
   },
   {
     "id": "wow-green-003",
-    "title": "Wow!Green - Unit 2 story",
+    "title": "Unit 2 · 学校用品与场所 · pen, pencil, ruler",
     "zh": "绿色（6-7岁）",
     "category": "wow-green",
     "duration": 356.688,
@@ -2758,7 +2758,7 @@ window.SONGS = [
   },
   {
     "id": "wow-green-004",
-    "title": "Wow!Green - Unit 2 song",
+    "title": "Unit 2 · 学校用品与场所 · song1",
     "zh": "绿色（6-7岁）",
     "category": "wow-green",
     "duration": 187.32,
@@ -2766,7 +2766,7 @@ window.SONGS = [
   },
   {
     "id": "wow-green-005",
-    "title": "Wow!Green - Unit 3 story1",
+    "title": "Unit 3 · 游戏与运动 · playground story1",
     "zh": "绿色（6-7岁）",
     "category": "wow-green",
     "duration": 385.296,
@@ -2774,7 +2774,7 @@ window.SONGS = [
   },
   {
     "id": "wow-green-006",
-    "title": "Wow!Green - Unit 3 story2",
+    "title": "Unit 3 · 游戏与运动 · playground story2",
     "zh": "绿色（6-7岁）",
     "category": "wow-green",
     "duration": 316.368,
@@ -2782,7 +2782,7 @@ window.SONGS = [
   },
   {
     "id": "wow-green-007",
-    "title": "Wow!Green - Unit 3 song1",
+    "title": "Unit 3 · 游戏与运动 · song1",
     "zh": "绿色（6-7岁）",
     "category": "wow-green",
     "duration": 127.968,
@@ -2790,7 +2790,7 @@ window.SONGS = [
   },
   {
     "id": "wow-green-008",
-    "title": "Wow!Green - Unit 3 song2",
+    "title": "Unit 3 · 游戏与运动 · song2",
     "zh": "绿色（6-7岁）",
     "category": "wow-green",
     "duration": 128.472,
@@ -2798,7 +2798,7 @@ window.SONGS = [
   },
   {
     "id": "wow-green-009",
-    "title": "Wow!Green - Unit 4 story1",
+    "title": "Unit 4 · 游戏与运动 · swing",
     "zh": "绿色（6-7岁）",
     "category": "wow-green",
     "duration": 300.96,
@@ -2806,7 +2806,7 @@ window.SONGS = [
   },
   {
     "id": "wow-green-010",
-    "title": "Wow!Green - Unit 4 story2",
+    "title": "Unit 4 · 游戏与运动 · slide, roundabout",
     "zh": "绿色（6-7岁）",
     "category": "wow-green",
     "duration": 362.808,
@@ -2814,7 +2814,7 @@ window.SONGS = [
   },
   {
     "id": "wow-green-011",
-    "title": "Wow!Green - Unit 4 song1",
+    "title": "Unit 4 · 游戏与运动 · song1",
     "zh": "绿色（6-7岁）",
     "category": "wow-green",
     "duration": 257.088,
@@ -2822,7 +2822,7 @@ window.SONGS = [
   },
   {
     "id": "wow-green-012",
-    "title": "Wow!Green - Unit 4 song2",
+    "title": "Unit 4 · 游戏与运动 · song2",
     "zh": "绿色（6-7岁）",
     "category": "wow-green",
     "duration": 253.92,
@@ -2830,7 +2830,7 @@ window.SONGS = [
   },
   {
     "id": "wow-green-013",
-    "title": "Wow!Green - Unit 5 story1",
+    "title": "Unit 5 · 身体 · body",
     "zh": "绿色（6-7岁）",
     "category": "wow-green",
     "duration": 332.52,
@@ -2838,7 +2838,7 @@ window.SONGS = [
   },
   {
     "id": "wow-green-014",
-    "title": "Wow!Green - Unit 5 story2",
+    "title": "Unit 5 · 身体 · actions",
     "zh": "绿色（6-7岁）",
     "category": "wow-green",
     "duration": 301.728,
@@ -2846,7 +2846,7 @@ window.SONGS = [
   },
   {
     "id": "wow-green-015",
-    "title": "Wow!Green - Unit 5 song1",
+    "title": "Unit 5 · 身体 · song1",
     "zh": "绿色（6-7岁）",
     "category": "wow-green",
     "duration": 171.816,
@@ -2854,7 +2854,7 @@ window.SONGS = [
   },
   {
     "id": "wow-green-016",
-    "title": "Wow!Green - Unit 5song2",
+    "title": "Unit 5 · 身体 · song2",
     "zh": "绿色（6-7岁）",
     "category": "wow-green",
     "duration": 172.728,
@@ -2862,7 +2862,7 @@ window.SONGS = [
   },
   {
     "id": "wow-green-017",
-    "title": "Wow!Green - Unit 6 story1",
+    "title": "Unit 6 · 食物与餐饮 · food",
     "zh": "绿色（6-7岁）",
     "category": "wow-green",
     "duration": 334.104,
@@ -2870,7 +2870,7 @@ window.SONGS = [
   },
   {
     "id": "wow-green-018",
-    "title": "Wow!Green - Unit 6 story2",
+    "title": "Unit 6 · 食物与餐饮 · meal",
     "zh": "绿色（6-7岁）",
     "category": "wow-green",
     "duration": 379.44,
@@ -2878,7 +2878,7 @@ window.SONGS = [
   },
   {
     "id": "wow-green-019",
-    "title": "Wow!Green - Unit 6 song1",
+    "title": "Unit 6 · 食物与餐饮 · song1",
     "zh": "绿色（6-7岁）",
     "category": "wow-green",
     "duration": 116.832,
@@ -2886,7 +2886,7 @@ window.SONGS = [
   },
   {
     "id": "wow-green-020",
-    "title": "Wow!Green - Unit 6 song2",
+    "title": "Unit 6 · 食物与餐饮 · song2",
     "zh": "绿色（6-7岁）",
     "category": "wow-green",
     "duration": 114.888,
@@ -2894,7 +2894,7 @@ window.SONGS = [
   },
   {
     "id": "wow-green-021",
-    "title": "Wow!Green - Unit 7 story1",
+    "title": "Unit 7 · 野生动物 · monkey, parrot",
     "zh": "绿色（6-7岁）",
     "category": "wow-green",
     "duration": 288.024,
@@ -2902,7 +2902,7 @@ window.SONGS = [
   },
   {
     "id": "wow-green-022",
-    "title": "Wow!Green - Unit 7 story2",
+    "title": "Unit 7 · 野生动物 · zebra, hippo, giraffe",
     "zh": "绿色（6-7岁）",
     "category": "wow-green",
     "duration": 328.968,
@@ -2910,7 +2910,7 @@ window.SONGS = [
   },
   {
     "id": "wow-green-023",
-    "title": "Wow!Green - Unit 7 song1",
+    "title": "Unit 7 · 野生动物 · song1",
     "zh": "绿色（6-7岁）",
     "category": "wow-green",
     "duration": 138.36,
@@ -2918,7 +2918,7 @@ window.SONGS = [
   },
   {
     "id": "wow-green-024",
-    "title": "Wow!Green - Unit 7 song2",
+    "title": "Unit 7 · 野生动物 · song2",
     "zh": "绿色（6-7岁）",
     "category": "wow-green",
     "duration": 126.24,
@@ -2926,7 +2926,7 @@ window.SONGS = [
   },
   {
     "id": "wow-green-025",
-    "title": "Wow!Green - Unit 8 story1",
+    "title": "Unit 8 · 家庭 · mum, dad",
     "zh": "绿色（6-7岁）",
     "category": "wow-green",
     "duration": 292.44,
@@ -2934,7 +2934,7 @@ window.SONGS = [
   },
   {
     "id": "wow-green-026",
-    "title": "Wow!Green - Unit 8 story2",
+    "title": "Unit 8 · 家庭 · brother, sister, baby",
     "zh": "绿色（6-7岁）",
     "category": "wow-green",
     "duration": 356.496,
@@ -2942,7 +2942,7 @@ window.SONGS = [
   },
   {
     "id": "wow-green-027",
-    "title": "Wow!Green - Unit 8 song1",
+    "title": "Unit 8 · 家庭 · song1",
     "zh": "绿色（6-7岁）",
     "category": "wow-green",
     "duration": 146.208,
@@ -2950,7 +2950,7 @@ window.SONGS = [
   },
   {
     "id": "wow-green-028",
-    "title": "Wow!Green - Unit 8 song2",
+    "title": "Unit 8 · 家庭 · song2",
     "zh": "绿色（6-7岁）",
     "category": "wow-green",
     "duration": 144.888,
@@ -2958,7 +2958,7 @@ window.SONGS = [
   },
   {
     "id": "wow-green-029",
-    "title": "Wow!Green - Unit 9 story1",
+    "title": "Unit 9 · 家庭 · family members story1",
     "zh": "绿色（6-7岁）",
     "category": "wow-green",
     "duration": 382.152,
@@ -2966,7 +2966,7 @@ window.SONGS = [
   },
   {
     "id": "wow-green-030",
-    "title": "Wow!Green - Unit 9 story2",
+    "title": "Unit 9 · 家庭 · family members story2",
     "zh": "绿色（6-7岁）",
     "category": "wow-green",
     "duration": 267.168,
@@ -2974,7 +2974,7 @@ window.SONGS = [
   },
   {
     "id": "wow-green-031",
-    "title": "Wow!Green - Unit 9 song1",
+    "title": "Unit 9 · 家庭 · song1",
     "zh": "绿色（6-7岁）",
     "category": "wow-green",
     "duration": 169.944,
@@ -2982,7 +2982,7 @@ window.SONGS = [
   },
   {
     "id": "wow-green-032",
-    "title": "Wow!Green - Unit 9 song2",
+    "title": "Unit 9 · 家庭 · song2",
     "zh": "绿色（6-7岁）",
     "category": "wow-green",
     "duration": 169.128,
@@ -2990,7 +2990,7 @@ window.SONGS = [
   },
   {
     "id": "wow-orange-001",
-    "title": "Wow!Orange - Unit 1 _intro",
+    "title": "Unit 1 · 问候与自我介绍 · intro",
     "zh": "橘色（7-8岁）",
     "category": "wow-orange",
     "duration": 59.088,
@@ -2998,7 +2998,7 @@ window.SONGS = [
   },
   {
     "id": "wow-orange-002",
-    "title": "Wow!Orange - Unit 1 story",
+    "title": "Unit 1 · 问候与自我介绍 · name",
     "zh": "橘色（7-8岁）",
     "category": "wow-orange",
     "duration": 351.768,
@@ -3006,7 +3006,7 @@ window.SONGS = [
   },
   {
     "id": "wow-orange-003",
-    "title": "Wow!Orange - Unit 1 song",
+    "title": "Unit 1 · 问候与自我介绍 · song1",
     "zh": "橘色（7-8岁）",
     "category": "wow-orange",
     "duration": 140.64,
@@ -3014,7 +3014,7 @@ window.SONGS = [
   },
   {
     "id": "wow-orange-004",
-    "title": "Wow!Orange - Unit 2 story_2_1",
+    "title": "Unit 2 · 颜色 · zigzags, stars, stripes, spots",
     "zh": "橘色（7-8岁）",
     "category": "wow-orange",
     "duration": 349.2,
@@ -3022,7 +3022,7 @@ window.SONGS = [
   },
   {
     "id": "wow-orange-005",
-    "title": "Wow!Orange - Unit 2 song_2_1",
+    "title": "Unit 2 · 颜色 · song1",
     "zh": "橘色（7-8岁）",
     "category": "wow-orange",
     "duration": 145.992,
@@ -3030,7 +3030,7 @@ window.SONGS = [
   },
   {
     "id": "wow-orange-006",
-    "title": "Wow!Orange - Unit 3 story_3_1a",
+    "title": "Unit 3 · 房间与房子 · bedroom, bathroom",
     "zh": "橘色（7-8岁）",
     "category": "wow-orange",
     "duration": 360.336,
@@ -3038,7 +3038,7 @@ window.SONGS = [
   },
   {
     "id": "wow-orange-007",
-    "title": "Wow!Orange - Unit 3 story_3_1b",
+    "title": "Unit 3 · 房间与房子 · living room, kitchen",
     "zh": "橘色（7-8岁）",
     "category": "wow-orange",
     "duration": 354.84,
@@ -3046,7 +3046,7 @@ window.SONGS = [
   },
   {
     "id": "wow-orange-008",
-    "title": "Wow!Orange - Unit 3 song_3_1a",
+    "title": "Unit 3 · 房间与房子 · song1",
     "zh": "橘色（7-8岁）",
     "category": "wow-orange",
     "duration": 176.088,
@@ -3054,7 +3054,7 @@ window.SONGS = [
   },
   {
     "id": "wow-orange-009",
-    "title": "Wow!Orange - Unit 3 song_3_1b",
+    "title": "Unit 3 · 房间与房子 · song2",
     "zh": "橘色（7-8岁）",
     "category": "wow-orange",
     "duration": 165,
@@ -3062,7 +3062,7 @@ window.SONGS = [
   },
   {
     "id": "wow-orange-010",
-    "title": "Wow!Orange - Unit 4 story_4_1a",
+    "title": "Unit 4 · 交通工具 · plane, boat",
     "zh": "橘色（7-8岁）",
     "category": "wow-orange",
     "duration": 401.304,
@@ -3070,7 +3070,7 @@ window.SONGS = [
   },
   {
     "id": "wow-orange-011",
-    "title": "Wow!Orange - Unit 4 story_4_1b",
+    "title": "Unit 4 · 交通工具 · train, motorbike, bus",
     "zh": "橘色（7-8岁）",
     "category": "wow-orange",
     "duration": 327.384,
@@ -3078,7 +3078,7 @@ window.SONGS = [
   },
   {
     "id": "wow-orange-012",
-    "title": "Wow!Orange - Unit 4 song_4_1a",
+    "title": "Unit 4 · 交通工具 · song1",
     "zh": "橘色（7-8岁）",
     "category": "wow-orange",
     "duration": 153.96,
@@ -3086,7 +3086,7 @@ window.SONGS = [
   },
   {
     "id": "wow-orange-013",
-    "title": "Wow!Orange - Unit 4 song_4_1b",
+    "title": "Unit 4 · 交通工具 · song2",
     "zh": "橘色（7-8岁）",
     "category": "wow-orange",
     "duration": 165.528,
@@ -3094,7 +3094,7 @@ window.SONGS = [
   },
   {
     "id": "wow-orange-014",
-    "title": "Wow!Orange - Unit 5 story_5_1a",
+    "title": "Unit 5 · 身体 · eyes, ears",
     "zh": "橘色（7-8岁）",
     "category": "wow-orange",
     "duration": 333.48,
@@ -3102,7 +3102,7 @@ window.SONGS = [
   },
   {
     "id": "wow-orange-015",
-    "title": "Wow!Orange - Unit 5 story_5_1b",
+    "title": "Unit 5 · 身体 · nose, fingers, tongue",
     "zh": "橘色（7-8岁）",
     "category": "wow-orange",
     "duration": 363.096,
@@ -3110,7 +3110,7 @@ window.SONGS = [
   },
   {
     "id": "wow-orange-016",
-    "title": "Wow!Orange - Unit 5 song_5_1a",
+    "title": "Unit 5 · 身体 · song1",
     "zh": "橘色（7-8岁）",
     "category": "wow-orange",
     "duration": 112.536,
@@ -3118,7 +3118,7 @@ window.SONGS = [
   },
   {
     "id": "wow-orange-017",
-    "title": "Wow!Orange - Unit 5 song_5_1b",
+    "title": "Unit 5 · 身体 · song2",
     "zh": "橘色（7-8岁）",
     "category": "wow-orange",
     "duration": 109.368,
@@ -3126,7 +3126,7 @@ window.SONGS = [
   },
   {
     "id": "wow-orange-018",
-    "title": "Wow!Orange - Unit 6 story_6_1a",
+    "title": "Unit 6 · 食物与餐饮 · food",
     "zh": "橘色（7-8岁）",
     "category": "wow-orange",
     "duration": 367.368,
@@ -3134,7 +3134,7 @@ window.SONGS = [
   },
   {
     "id": "wow-orange-019",
-    "title": "Wow!Orange - Unit 6 story_6_1b",
+    "title": "Unit 6 · 食物与餐饮 · cooking",
     "zh": "橘色（7-8岁）",
     "category": "wow-orange",
     "duration": 355.992,
@@ -3142,7 +3142,7 @@ window.SONGS = [
   },
   {
     "id": "wow-orange-020",
-    "title": "Wow!Orange - Unit 6 song_6_1a",
+    "title": "Unit 6 · 食物与餐饮 · song1",
     "zh": "橘色（7-8岁）",
     "category": "wow-orange",
     "duration": 120.072,
@@ -3150,7 +3150,7 @@ window.SONGS = [
   },
   {
     "id": "wow-orange-021",
-    "title": "Wow!Orange - Unit 6 song_6_1b",
+    "title": "Unit 6 · 食物与餐饮 · song2",
     "zh": "橘色（7-8岁）",
     "category": "wow-orange",
     "duration": 102.744,
@@ -3158,7 +3158,7 @@ window.SONGS = [
   },
   {
     "id": "wow-orange-022",
-    "title": "Wow!Orange - Unit 7 story_7_1a",
+    "title": "Unit 7 · 野生动物 · wolf, owl",
     "zh": "橘色（7-8岁）",
     "category": "wow-orange",
     "duration": 355.224,
@@ -3166,7 +3166,7 @@ window.SONGS = [
   },
   {
     "id": "wow-orange-023",
-    "title": "Wow!Orange - Unit 7 story_7_1b",
+    "title": "Unit 7 · 野生动物 · eagle, wild boar, bear",
     "zh": "橘色（7-8岁）",
     "category": "wow-orange",
     "duration": 304.008,
@@ -3174,7 +3174,7 @@ window.SONGS = [
   },
   {
     "id": "wow-orange-024",
-    "title": "Wow!Orange - Unit 7 song_7_1a",
+    "title": "Unit 7 · 野生动物 · song1",
     "zh": "橘色（7-8岁）",
     "category": "wow-orange",
     "duration": 229.656,
@@ -3182,7 +3182,7 @@ window.SONGS = [
   },
   {
     "id": "wow-orange-025",
-    "title": "Wow!Orange - Unit 7 song_7_1b",
+    "title": "Unit 7 · 野生动物 · song2",
     "zh": "橘色（7-8岁）",
     "category": "wow-orange",
     "duration": 229.872,
@@ -3190,7 +3190,7 @@ window.SONGS = [
   },
   {
     "id": "wow-orange-026",
-    "title": "Wow!Orange - Unit 8 story_8_1a",
+    "title": "Unit 8 · 职业与工作 · doctor, teacher",
     "zh": "橘色（7-8岁）",
     "category": "wow-orange",
     "duration": 323.544,
@@ -3198,7 +3198,7 @@ window.SONGS = [
   },
   {
     "id": "wow-orange-027",
-    "title": "Wow!Orange - Unit 8 story_8_1b",
+    "title": "Unit 8 · 职业与工作 · chef, office worker",
     "zh": "橘色（7-8岁）",
     "category": "wow-orange",
     "duration": 405.096,
@@ -3206,7 +3206,7 @@ window.SONGS = [
   },
   {
     "id": "wow-orange-028",
-    "title": "Wow!Orange - Unit 8 song_8_1a",
+    "title": "Unit 8 · 职业与工作 · song1",
     "zh": "橘色（7-8岁）",
     "category": "wow-orange",
     "duration": 178.368,
@@ -3214,7 +3214,7 @@ window.SONGS = [
   },
   {
     "id": "wow-orange-029",
-    "title": "Wow!Orange - Unit 8 song_8_1b",
+    "title": "Unit 8 · 职业与工作 · song2",
     "zh": "橘色（7-8岁）",
     "category": "wow-orange",
     "duration": 179.544,
@@ -3222,7 +3222,7 @@ window.SONGS = [
   },
   {
     "id": "wow-orange-030",
-    "title": "Wow!Orange - Unit 9 story_9_1a",
+    "title": "Unit 9 · 天气与季节 · sunny, windy",
     "zh": "橘色（7-8岁）",
     "category": "wow-orange",
     "duration": 362.04,
@@ -3230,7 +3230,7 @@ window.SONGS = [
   },
   {
     "id": "wow-orange-031",
-    "title": "Wow!Orange - Unit 9 story_9_1b",
+    "title": "Unit 9 · 天气与季节 · cloudy, snowing, raining",
     "zh": "橘色（7-8岁）",
     "category": "wow-orange",
     "duration": 275.736,
@@ -3238,7 +3238,7 @@ window.SONGS = [
   },
   {
     "id": "wow-orange-032",
-    "title": "Wow!Orange - Unit 9 song_9_1a",
+    "title": "Unit 9 · 天气与季节 · song1",
     "zh": "橘色（7-8岁）",
     "category": "wow-orange",
     "duration": 125.136,
@@ -3246,7 +3246,7 @@ window.SONGS = [
   },
   {
     "id": "wow-orange-033",
-    "title": "Wow!Orange - Unit 9 song_9_1b",
+    "title": "Unit 9 · 天气与季节 · song2",
     "zh": "橘色（7-8岁）",
     "category": "wow-orange",
     "duration": 124.2,
@@ -11172,81 +11172,81 @@ window.SONGS = [
     {"id":"raz-aa-101","title":"jobs","zh":"RAZ AA","category":"raz-aa","duration":26.4,"file":"media/audio/raz/raz-aa/raz-aa-101.m4a"},
     {"id":"raz-aa-102","title":"in the city","zh":"RAZ AA","category":"raz-aa","duration":27.7,"file":"media/audio/raz/raz-aa/raz-aa-102.m4a"},
     {"id":"raz-aa-103","title":"happy birthday","zh":"RAZ AA","category":"raz-aa","duration":18.7,"file":"media/audio/raz/raz-aa/raz-aa-103.m4a"},
-    {"id":"wow-bronze-001","title":"Wow!Bronze - Unit 1 story_1_1","zh":"第6季 Bronze","category":"wow-bronze","duration":276.61,"file":"media/audio/wow/wow-bronze-001.m4a"},
-    {"id":"wow-bronze-002","title":"Wow!Bronze - Unit 1 song_1_1","zh":"第6季 Bronze","category":"wow-bronze","duration":194.41,"file":"media/audio/wow/wow-bronze-002.m4a"},
-    {"id":"wow-bronze-003","title":"Wow!Bronze - Unit 2 story_2_1a","zh":"第6季 Bronze","category":"wow-bronze","duration":209.81,"file":"media/audio/wow/wow-bronze-003.m4a"},
-    {"id":"wow-bronze-004","title":"Wow!Bronze - Unit 2 story_2_1b","zh":"第6季 Bronze","category":"wow-bronze","duration":247.17,"file":"media/audio/wow/wow-bronze-004.m4a"},
-    {"id":"wow-bronze-005","title":"Wow!Bronze - Unit 2 song_2_1","zh":"第6季 Bronze","category":"wow-bronze","duration":207.98,"file":"media/audio/wow/wow-bronze-005.m4a"},
-    {"id":"wow-bronze-006","title":"Wow!Bronze - Unit 3 story_3_1a","zh":"第6季 Bronze","category":"wow-bronze","duration":324.14,"file":"media/audio/wow/wow-bronze-006.m4a"},
-    {"id":"wow-bronze-007","title":"Wow!Bronze - Unit 3 story_3_1b","zh":"第6季 Bronze","category":"wow-bronze","duration":277.33,"file":"media/audio/wow/wow-bronze-007.m4a"},
-    {"id":"wow-bronze-008","title":"Wow!Bronze - Unit 3 song_3_1","zh":"第6季 Bronze","category":"wow-bronze","duration":136.94,"file":"media/audio/wow/wow-bronze-008.m4a"},
-    {"id":"wow-bronze-009","title":"Wow!Bronze - Unit 4 story_4_1a","zh":"第6季 Bronze","category":"wow-bronze","duration":290.69,"file":"media/audio/wow/wow-bronze-009.m4a"},
-    {"id":"wow-bronze-010","title":"Wow!Bronze - Unit 4 story_4_1b","zh":"第6季 Bronze","category":"wow-bronze","duration":338.92,"file":"media/audio/wow/wow-bronze-010.m4a"},
-    {"id":"wow-bronze-011","title":"Wow!Bronze - Unit 4 song_4_1","zh":"第6季 Bronze","category":"wow-bronze","duration":199.02,"file":"media/audio/wow/wow-bronze-011.m4a"},
-    {"id":"wow-bronze-012","title":"Wow!Bronze - Unit 5 .story_5_1a","zh":"第6季 Bronze","category":"wow-bronze","duration":304.64,"file":"media/audio/wow/wow-bronze-012.m4a"},
-    {"id":"wow-bronze-013","title":"Wow!Bronze - Unit 5 story_5_1b","zh":"第6季 Bronze","category":"wow-bronze","duration":284.14,"file":"media/audio/wow/wow-bronze-013.m4a"},
-    {"id":"wow-bronze-014","title":"Wow!Bronze - Unit 5 song_5_1","zh":"第6季 Bronze","category":"wow-bronze","duration":122.09,"file":"media/audio/wow/wow-bronze-014.m4a"},
-    {"id":"wow-bronze-015","title":"Wow!Bronze - Unit 6 story_6_1a","zh":"第6季 Bronze","category":"wow-bronze","duration":342.89,"file":"media/audio/wow/wow-bronze-015.m4a"},
-    {"id":"wow-bronze-016","title":"Wow!Bronze - Unit 6 story_6_1b","zh":"第6季 Bronze","category":"wow-bronze","duration":222.44,"file":"media/audio/wow/wow-bronze-016.m4a"},
-    {"id":"wow-bronze-017","title":"Wow!Bronze - Unit 6 _song_6_1","zh":"第6季 Bronze","category":"wow-bronze","duration":183.81,"file":"media/audio/wow/wow-bronze-017.m4a"},
-    {"id":"wow-bronze-018","title":"Wow!Bronze - Unit 7 story_7_1b","zh":"第6季 Bronze","category":"wow-bronze","duration":284.05,"file":"media/audio/wow/wow-bronze-018.m4a"},
-    {"id":"wow-bronze-019","title":"Wow!Bronze - Unit 7 song_7_1","zh":"第6季 Bronze","category":"wow-bronze","duration":247.21,"file":"media/audio/wow/wow-bronze-019.m4a"},
-    {"id":"wow-bronze-020","title":"Wow!Bronze - Unit 8 story_8_1a","zh":"第6季 Bronze","category":"wow-bronze","duration":314.97,"file":"media/audio/wow/wow-bronze-020.m4a"},
-    {"id":"wow-bronze-021","title":"Wow!Bronze - Unit 8 story_8_1b","zh":"第6季 Bronze","category":"wow-bronze","duration":249.0,"file":"media/audio/wow/wow-bronze-021.m4a"},
-    {"id":"wow-bronze-022","title":"Wow!Bronze - Unit 8 song_8_1","zh":"第6季 Bronze","category":"wow-bronze","duration":214.72,"file":"media/audio/wow/wow-bronze-022.m4a"},
-    {"id":"wow-bronze-023","title":"Wow!Bronze - Unit 9 story_9_1a","zh":"第6季 Bronze","category":"wow-bronze","duration":331.14,"file":"media/audio/wow/wow-bronze-023.m4a"},
-    {"id":"wow-bronze-024","title":"Wow!Bronze - Unit 9 story_9_1b","zh":"第6季 Bronze","category":"wow-bronze","duration":293.8,"file":"media/audio/wow/wow-bronze-024.m4a"},
-    {"id":"wow-bronze-025","title":"Wow!Bronze - Unit 9 song_9_1","zh":"第6季 Bronze","category":"wow-bronze","duration":198.08,"file":"media/audio/wow/wow-bronze-025.m4a"},
-    {"id":"wow-silver-001","title":"Wow!Silver - Unit 1 song_1_1a","zh":"第7季 Silver","category":"wow-silver","duration":257.86,"file":"media/audio/wow/wow-silver-001.m4a"},
-    {"id":"wow-silver-002","title":"Wow!Silver - Unit 1 _song_1_1b","zh":"第7季 Silver","category":"wow-silver","duration":261.21,"file":"media/audio/wow/wow-silver-002.m4a"},
-    {"id":"wow-silver-003","title":"Wow!Silver - Unit 1 story_2_1a","zh":"第7季 Silver","category":"wow-silver","duration":348.42,"file":"media/audio/wow/wow-silver-003.m4a"},
-    {"id":"wow-silver-004","title":"Wow!Silver - Unit 1 story_2_1b","zh":"第7季 Silver","category":"wow-silver","duration":327.77,"file":"media/audio/wow/wow-silver-004.m4a"},
-    {"id":"wow-silver-005","title":"Wow!Silver - Unit 1 song_2_1","zh":"第7季 Silver","category":"wow-silver","duration":205.48,"file":"media/audio/wow/wow-silver-005.m4a"},
-    {"id":"wow-silver-006","title":"Wow!Silver - Unit 3 story_3_1a","zh":"第7季 Silver","category":"wow-silver","duration":326.98,"file":"media/audio/wow/wow-silver-006.m4a"},
-    {"id":"wow-silver-007","title":"Wow!Silver - Unit 3 story_3_1b","zh":"第7季 Silver","category":"wow-silver","duration":359.13,"file":"media/audio/wow/wow-silver-007.m4a"},
-    {"id":"wow-silver-008","title":"Wow!Silver - Unit 3 song_3_1","zh":"第7季 Silver","category":"wow-silver","duration":213.93,"file":"media/audio/wow/wow-silver-008.m4a"},
-    {"id":"wow-silver-009","title":"Wow!Silver - Unit 4 story_4_1a","zh":"第7季 Silver","category":"wow-silver","duration":315.46,"file":"media/audio/wow/wow-silver-009.m4a"},
-    {"id":"wow-silver-010","title":"Wow!Silver - Unit 4 story_4_1b","zh":"第7季 Silver","category":"wow-silver","duration":357.89,"file":"media/audio/wow/wow-silver-010.m4a"},
-    {"id":"wow-silver-011","title":"Wow!Silver - Unit 4 song_4_1a","zh":"第7季 Silver","category":"wow-silver","duration":199.49,"file":"media/audio/wow/wow-silver-011.m4a"},
-    {"id":"wow-silver-012","title":"Wow!Silver - Unit 5 story_5_1a","zh":"第7季 Silver","category":"wow-silver","duration":282.09,"file":"media/audio/wow/wow-silver-012.m4a"},
-    {"id":"wow-silver-013","title":"Wow!Silver - Unit 5 story_5_1b","zh":"第7季 Silver","category":"wow-silver","duration":295.98,"file":"media/audio/wow/wow-silver-013.m4a"},
-    {"id":"wow-silver-014","title":"Wow!Silver - Unit 5 song_5_1","zh":"第7季 Silver","category":"wow-silver","duration":179.41,"file":"media/audio/wow/wow-silver-014.m4a"},
-    {"id":"wow-silver-015","title":"Wow!Silver - Unit 6 story_6_1a","zh":"第7季 Silver","category":"wow-silver","duration":340.61,"file":"media/audio/wow/wow-silver-015.m4a"},
-    {"id":"wow-silver-016","title":"Wow!Silver - Unit 6 story_6_1b","zh":"第7季 Silver","category":"wow-silver","duration":405.44,"file":"media/audio/wow/wow-silver-016.m4a"},
-    {"id":"wow-silver-017","title":"Wow!Silver - Unit 6 song_6_1","zh":"第7季 Silver","category":"wow-silver","duration":167.66,"file":"media/audio/wow/wow-silver-017.m4a"},
-    {"id":"wow-silver-018","title":"Wow!Silver - Unit 7 story_7_1a","zh":"第7季 Silver","category":"wow-silver","duration":325.1,"file":"media/audio/wow/wow-silver-018.m4a"},
-    {"id":"wow-silver-019","title":"Wow!Silver - Unit 7 story_7_1b","zh":"第7季 Silver","category":"wow-silver","duration":303.49,"file":"media/audio/wow/wow-silver-019.m4a"},
-    {"id":"wow-silver-020","title":"Wow!Silver - Unit 7 song_7_1","zh":"第7季 Silver","category":"wow-silver","duration":166.81,"file":"media/audio/wow/wow-silver-020.m4a"},
-    {"id":"wow-silver-021","title":"Wow!Silver - Unit 8 story_8_1a","zh":"第7季 Silver","category":"wow-silver","duration":350.08,"file":"media/audio/wow/wow-silver-021.m4a"},
-    {"id":"wow-silver-022","title":"Wow!Silver - Unit 8 story_8_1b","zh":"第7季 Silver","category":"wow-silver","duration":370.09,"file":"media/audio/wow/wow-silver-022.m4a"},
-    {"id":"wow-silver-023","title":"Wow!Silver - Unit 8 song_8_1","zh":"第7季 Silver","category":"wow-silver","duration":159.57,"file":"media/audio/wow/wow-silver-023.m4a"},
-    {"id":"wow-silver-024","title":"Wow!Silver - Unit 9 story_9_1a","zh":"第7季 Silver","category":"wow-silver","duration":327.85,"file":"media/audio/wow/wow-silver-024.m4a"},
-    {"id":"wow-silver-025","title":"Wow!Silver - Unit 9 story_9_1b","zh":"第7季 Silver","category":"wow-silver","duration":273.92,"file":"media/audio/wow/wow-silver-025.m4a"},
-    {"id":"wow-silver-026","title":"Wow!Silver - Unit 9 song_9_1","zh":"第7季 Silver","category":"wow-silver","duration":171.65,"file":"media/audio/wow/wow-silver-026.m4a"},
-    {"id":"wow-gold-001","title":"Wow!Gold - Unit 1 story_1_1a","zh":"第8季 Gold","category":"wow-gold","duration":349.33,"file":"media/audio/wow/wow-gold-001.m4a"},
-    {"id":"wow-gold-002","title":"Wow!Gold - Unit 1 song_1_1","zh":"第8季 Gold","category":"wow-gold","duration":164.84,"file":"media/audio/wow/wow-gold-002.m4a"},
-    {"id":"wow-gold-003","title":"Wow!Gold - Unit 2 story_2_1a","zh":"第8季 Gold","category":"wow-gold","duration":330.22,"file":"media/audio/wow/wow-gold-003.m4a"},
-    {"id":"wow-gold-004","title":"Wow!Gold - Unit 2 story_2_1b","zh":"第8季 Gold","category":"wow-gold","duration":275.73,"file":"media/audio/wow/wow-gold-004.m4a"},
-    {"id":"wow-gold-005","title":"Wow!Gold - Unit 2 song_2_1","zh":"第8季 Gold","category":"wow-gold","duration":181.7,"file":"media/audio/wow/wow-gold-005.m4a"},
-    {"id":"wow-gold-006","title":"Wow!Gold - Unit 3 story_3_1a","zh":"第8季 Gold","category":"wow-gold","duration":324.89,"file":"media/audio/wow/wow-gold-006.m4a"},
-    {"id":"wow-gold-007","title":"Wow!Gold - Unit 3 story_3_1b","zh":"第8季 Gold","category":"wow-gold","duration":346.6,"file":"media/audio/wow/wow-gold-007.m4a"},
-    {"id":"wow-gold-008","title":"Wow!Gold - Unit 3 song_3_1","zh":"第8季 Gold","category":"wow-gold","duration":163.93,"file":"media/audio/wow/wow-gold-008.m4a"},
-    {"id":"wow-gold-009","title":"Wow!Gold - Unit 4 story_4_1a","zh":"第8季 Gold","category":"wow-gold","duration":332.48,"file":"media/audio/wow/wow-gold-009.m4a"},
-    {"id":"wow-gold-010","title":"Wow!Gold - Unit 4 story_4_1b","zh":"第8季 Gold","category":"wow-gold","duration":252.29,"file":"media/audio/wow/wow-gold-010.m4a"},
-    {"id":"wow-gold-011","title":"Wow!Gold - Unit 4 song_4_1","zh":"第8季 Gold","category":"wow-gold","duration":161.86,"file":"media/audio/wow/wow-gold-011.m4a"},
-    {"id":"wow-gold-012","title":"Wow!Gold - Unit 5 story_5_1a","zh":"第8季 Gold","category":"wow-gold","duration":282.69,"file":"media/audio/wow/wow-gold-012.m4a"},
-    {"id":"wow-gold-013","title":"Wow!Gold - Unit 5 story_5_1b","zh":"第8季 Gold","category":"wow-gold","duration":276.42,"file":"media/audio/wow/wow-gold-013.m4a"},
-    {"id":"wow-gold-014","title":"Wow!Gold - Unit 5 song_5_1","zh":"第8季 Gold","category":"wow-gold","duration":162.65,"file":"media/audio/wow/wow-gold-014.m4a"},
-    {"id":"wow-gold-015","title":"Wow!Gold - Unit 6 story_6_1a","zh":"第8季 Gold","category":"wow-gold","duration":364.61,"file":"media/audio/wow/wow-gold-015.m4a"},
-    {"id":"wow-gold-016","title":"Wow!Gold - Unit 6 story_6_1b","zh":"第8季 Gold","category":"wow-gold","duration":435.01,"file":"media/audio/wow/wow-gold-016.m4a"},
-    {"id":"wow-gold-017","title":"Wow!Gold - Unit 6 song_6_1","zh":"第8季 Gold","category":"wow-gold","duration":172.05,"file":"media/audio/wow/wow-gold-017.m4a"},
-    {"id":"wow-gold-018","title":"Wow!Gold - Unit 7 story_7_1a","zh":"第8季 Gold","category":"wow-gold","duration":263.85,"file":"media/audio/wow/wow-gold-018.m4a"},
-    {"id":"wow-gold-019","title":"Wow!Gold - Unit 7 story_7_1b","zh":"第8季 Gold","category":"wow-gold","duration":336.94,"file":"media/audio/wow/wow-gold-019.m4a"},
-    {"id":"wow-gold-020","title":"Wow!Gold - Unit 7 song_7_1","zh":"第8季 Gold","category":"wow-gold","duration":185.58,"file":"media/audio/wow/wow-gold-020.m4a"},
-    {"id":"wow-gold-021","title":"Wow!Gold - Unit 8 story_8_1a","zh":"第8季 Gold","category":"wow-gold","duration":319.21,"file":"media/audio/wow/wow-gold-021.m4a"},
-    {"id":"wow-gold-022","title":"Wow!Gold - Unit 8 story_8_1b","zh":"第8季 Gold","category":"wow-gold","duration":332.93,"file":"media/audio/wow/wow-gold-022.m4a"},
-    {"id":"wow-gold-023","title":"Wow!Gold - Unit 8 song_8_1","zh":"第8季 Gold","category":"wow-gold","duration":204.37,"file":"media/audio/wow/wow-gold-023.m4a"},
-    {"id":"wow-gold-024","title":"Wow!Gold - Unit 9 story_9_1a","zh":"第8季 Gold","category":"wow-gold","duration":365.06,"file":"media/audio/wow/wow-gold-024.m4a"},
-    {"id":"wow-gold-025","title":"Wow!Gold - Unit 9 story_9_1b","zh":"第8季 Gold","category":"wow-gold","duration":244.8,"file":"media/audio/wow/wow-gold-025.m4a"},
-    {"id":"wow-gold-026","title":"Wow!Gold - Unit 9 song_9_1","zh":"第8季 Gold","category":"wow-gold","duration":179.29,"file":"media/audio/wow/wow-gold-026.m4a"}
+    {"id":"wow-bronze-001","title":"Unit 1 · 问候与自我介绍 · name / age","zh":"第6季 Bronze","category":"wow-bronze","duration":276.61,"file":"media/audio/wow/wow-bronze-001.m4a"},
+    {"id":"wow-bronze-002","title":"Unit 1 · 问候与自我介绍 · song1","zh":"第6季 Bronze","category":"wow-bronze","duration":194.41,"file":"media/audio/wow/wow-bronze-002.m4a"},
+    {"id":"wow-bronze-003","title":"Unit 2 · 学校用品与场所 · pen, pencil","zh":"第6季 Bronze","category":"wow-bronze","duration":209.81,"file":"media/audio/wow/wow-bronze-003.m4a"},
+    {"id":"wow-bronze-004","title":"Unit 2 · 学校用品与场所 · ruler, rubber","zh":"第6季 Bronze","category":"wow-bronze","duration":247.17,"file":"media/audio/wow/wow-bronze-004.m4a"},
+    {"id":"wow-bronze-005","title":"Unit 2 · 学校用品与场所 · song1","zh":"第6季 Bronze","category":"wow-bronze","duration":207.98,"file":"media/audio/wow/wow-bronze-005.m4a"},
+    {"id":"wow-bronze-006","title":"Unit 3 · 房间与房子 · house","zh":"第6季 Bronze","category":"wow-bronze","duration":324.14,"file":"media/audio/wow/wow-bronze-006.m4a"},
+    {"id":"wow-bronze-007","title":"Unit 3 · 房间与房子 · rooms","zh":"第6季 Bronze","category":"wow-bronze","duration":277.33,"file":"media/audio/wow/wow-bronze-007.m4a"},
+    {"id":"wow-bronze-008","title":"Unit 3 · 房间与房子 · song1","zh":"第6季 Bronze","category":"wow-bronze","duration":136.94,"file":"media/audio/wow/wow-bronze-008.m4a"},
+    {"id":"wow-bronze-009","title":"Unit 4 · 游戏与运动 · sports story1","zh":"第6季 Bronze","category":"wow-bronze","duration":290.69,"file":"media/audio/wow/wow-bronze-009.m4a"},
+    {"id":"wow-bronze-010","title":"Unit 4 · 游戏与运动 · sports story2","zh":"第6季 Bronze","category":"wow-bronze","duration":338.92,"file":"media/audio/wow/wow-bronze-010.m4a"},
+    {"id":"wow-bronze-011","title":"Unit 4 · 游戏与运动 · song1","zh":"第6季 Bronze","category":"wow-bronze","duration":199.02,"file":"media/audio/wow/wow-bronze-011.m4a"},
+    {"id":"wow-bronze-012","title":"Unit 5 · 身体 · health","zh":"第6季 Bronze","category":"wow-bronze","duration":304.64,"file":"media/audio/wow/wow-bronze-012.m4a"},
+    {"id":"wow-bronze-013","title":"Unit 5 · 身体 · illness","zh":"第6季 Bronze","category":"wow-bronze","duration":284.14,"file":"media/audio/wow/wow-bronze-013.m4a"},
+    {"id":"wow-bronze-014","title":"Unit 5 · 身体 · song1","zh":"第6季 Bronze","category":"wow-bronze","duration":122.09,"file":"media/audio/wow/wow-bronze-014.m4a"},
+    {"id":"wow-bronze-015","title":"Unit 6 · 食物与餐饮 · food","zh":"第6季 Bronze","category":"wow-bronze","duration":342.89,"file":"media/audio/wow/wow-bronze-015.m4a"},
+    {"id":"wow-bronze-016","title":"Unit 6 · 食物与餐饮 · cooking","zh":"第6季 Bronze","category":"wow-bronze","duration":222.44,"file":"media/audio/wow/wow-bronze-016.m4a"},
+    {"id":"wow-bronze-017","title":"Unit 6 · 食物与餐饮 · song1","zh":"第6季 Bronze","category":"wow-bronze","duration":183.81,"file":"media/audio/wow/wow-bronze-017.m4a"},
+    {"id":"wow-bronze-018","title":"Unit 7 · 农场动物与宠物 · farm","zh":"第6季 Bronze","category":"wow-bronze","duration":284.05,"file":"media/audio/wow/wow-bronze-018.m4a"},
+    {"id":"wow-bronze-019","title":"Unit 7 · 农场动物与宠物 · song1","zh":"第6季 Bronze","category":"wow-bronze","duration":247.21,"file":"media/audio/wow/wow-bronze-019.m4a"},
+    {"id":"wow-bronze-020","title":"Unit 8 · 天气与季节 · winter story1","zh":"第6季 Bronze","category":"wow-bronze","duration":314.97,"file":"media/audio/wow/wow-bronze-020.m4a"},
+    {"id":"wow-bronze-021","title":"Unit 8 · 天气与季节 · winter story2","zh":"第6季 Bronze","category":"wow-bronze","duration":249.0,"file":"media/audio/wow/wow-bronze-021.m4a"},
+    {"id":"wow-bronze-022","title":"Unit 8 · 天气与季节 · song1","zh":"第6季 Bronze","category":"wow-bronze","duration":214.72,"file":"media/audio/wow/wow-bronze-022.m4a"},
+    {"id":"wow-bronze-023","title":"Unit 9 · 衣服 · clothes","zh":"第6季 Bronze","category":"wow-bronze","duration":331.14,"file":"media/audio/wow/wow-bronze-023.m4a"},
+    {"id":"wow-bronze-024","title":"Unit 9 · 衣服 · shopping","zh":"第6季 Bronze","category":"wow-bronze","duration":293.8,"file":"media/audio/wow/wow-bronze-024.m4a"},
+    {"id":"wow-bronze-025","title":"Unit 9 · 衣服 · song1","zh":"第6季 Bronze","category":"wow-bronze","duration":198.08,"file":"media/audio/wow/wow-bronze-025.m4a"},
+    {"id":"wow-silver-001","title":"Unit 1 · 问候与自我介绍 · song1","zh":"第7季 Silver","category":"wow-silver","duration":257.86,"file":"media/audio/wow/wow-silver-001.m4a"},
+    {"id":"wow-silver-002","title":"Unit 1 · 问候与自我介绍 · song2","zh":"第7季 Silver","category":"wow-silver","duration":261.21,"file":"media/audio/wow/wow-silver-002.m4a"},
+    {"id":"wow-silver-003","title":"Unit 1 · 问候与自我介绍 · school hello","zh":"第7季 Silver","category":"wow-silver","duration":348.42,"file":"media/audio/wow/wow-silver-003.m4a"},
+    {"id":"wow-silver-004","title":"Unit 1 · 问候与自我介绍 · house, bedroom","zh":"第7季 Silver","category":"wow-silver","duration":327.77,"file":"media/audio/wow/wow-silver-004.m4a"},
+    {"id":"wow-silver-005","title":"Unit 1 · 问候与自我介绍 · song3","zh":"第7季 Silver","category":"wow-silver","duration":205.48,"file":"media/audio/wow/wow-silver-005.m4a"},
+    {"id":"wow-silver-006","title":"Unit 3 · 学校用品与场所 · school tour story1","zh":"第7季 Silver","category":"wow-silver","duration":326.98,"file":"media/audio/wow/wow-silver-006.m4a"},
+    {"id":"wow-silver-007","title":"Unit 3 · 学校用品与场所 · school tour story2","zh":"第7季 Silver","category":"wow-silver","duration":359.13,"file":"media/audio/wow/wow-silver-007.m4a"},
+    {"id":"wow-silver-008","title":"Unit 3 · 学校用品与场所 · song1","zh":"第7季 Silver","category":"wow-silver","duration":213.93,"file":"media/audio/wow/wow-silver-008.m4a"},
+    {"id":"wow-silver-009","title":"Unit 4 · 学校用品与场所 · art, music","zh":"第7季 Silver","category":"wow-silver","duration":315.46,"file":"media/audio/wow/wow-silver-009.m4a"},
+    {"id":"wow-silver-010","title":"Unit 4 · 学校用品与场所 · English, science, maths","zh":"第7季 Silver","category":"wow-silver","duration":357.89,"file":"media/audio/wow/wow-silver-010.m4a"},
+    {"id":"wow-silver-011","title":"Unit 4 · 学校用品与场所 · song1","zh":"第7季 Silver","category":"wow-silver","duration":199.49,"file":"media/audio/wow/wow-silver-011.m4a"},
+    {"id":"wow-silver-012","title":"Unit 5 · 身体 · shoulder, knee","zh":"第7季 Silver","category":"wow-silver","duration":282.09,"file":"media/audio/wow/wow-silver-012.m4a"},
+    {"id":"wow-silver-013","title":"Unit 5 · 身体 · ankle, hip, neck","zh":"第7季 Silver","category":"wow-silver","duration":295.98,"file":"media/audio/wow/wow-silver-013.m4a"},
+    {"id":"wow-silver-014","title":"Unit 5 · 身体 · song1","zh":"第7季 Silver","category":"wow-silver","duration":179.41,"file":"media/audio/wow/wow-silver-014.m4a"},
+    {"id":"wow-silver-015","title":"Unit 6 · 衣服 · sports shop","zh":"第7季 Silver","category":"wow-silver","duration":340.61,"file":"media/audio/wow/wow-silver-015.m4a"},
+    {"id":"wow-silver-016","title":"Unit 6 · 衣服 · toy shop, shoe shop","zh":"第7季 Silver","category":"wow-silver","duration":405.44,"file":"media/audio/wow/wow-silver-016.m4a"},
+    {"id":"wow-silver-017","title":"Unit 6 · 衣服 · song1","zh":"第7季 Silver","category":"wow-silver","duration":167.66,"file":"media/audio/wow/wow-silver-017.m4a"},
+    {"id":"wow-silver-018","title":"Unit 7 · 野生动物 · flying","zh":"第7季 Silver","category":"wow-silver","duration":325.1,"file":"media/audio/wow/wow-silver-018.m4a"},
+    {"id":"wow-silver-019","title":"Unit 7 · 野生动物 · safari","zh":"第7季 Silver","category":"wow-silver","duration":303.49,"file":"media/audio/wow/wow-silver-019.m4a"},
+    {"id":"wow-silver-020","title":"Unit 7 · 野生动物 · song1","zh":"第7季 Silver","category":"wow-silver","duration":166.81,"file":"media/audio/wow/wow-silver-020.m4a"},
+    {"id":"wow-silver-021","title":"Unit 8 · 自然与户外 · mountains","zh":"第7季 Silver","category":"wow-silver","duration":350.08,"file":"media/audio/wow/wow-silver-021.m4a"},
+    {"id":"wow-silver-022","title":"Unit 8 · 自然与户外 · river, beach","zh":"第7季 Silver","category":"wow-silver","duration":370.09,"file":"media/audio/wow/wow-silver-022.m4a"},
+    {"id":"wow-silver-023","title":"Unit 8 · 自然与户外 · song1","zh":"第7季 Silver","category":"wow-silver","duration":159.57,"file":"media/audio/wow/wow-silver-023.m4a"},
+    {"id":"wow-silver-024","title":"Unit 9 · 家庭 · family story1","zh":"第7季 Silver","category":"wow-silver","duration":327.85,"file":"media/audio/wow/wow-silver-024.m4a"},
+    {"id":"wow-silver-025","title":"Unit 9 · 家庭 · family story2","zh":"第7季 Silver","category":"wow-silver","duration":273.92,"file":"media/audio/wow/wow-silver-025.m4a"},
+    {"id":"wow-silver-026","title":"Unit 9 · 家庭 · song1","zh":"第7季 Silver","category":"wow-silver","duration":171.65,"file":"media/audio/wow/wow-silver-026.m4a"},
+    {"id":"wow-gold-001","title":"Unit 1 · 问候与自我介绍 · new year / friends","zh":"第8季 Gold","category":"wow-gold","duration":349.33,"file":"media/audio/wow/wow-gold-001.m4a"},
+    {"id":"wow-gold-002","title":"Unit 1 · 问候与自我介绍 · song1","zh":"第8季 Gold","category":"wow-gold","duration":164.84,"file":"media/audio/wow/wow-gold-002.m4a"},
+    {"id":"wow-gold-003","title":"Unit 2 · 电脑与网络 · computer, files","zh":"第8季 Gold","category":"wow-gold","duration":330.22,"file":"media/audio/wow/wow-gold-003.m4a"},
+    {"id":"wow-gold-004","title":"Unit 2 · 电脑与网络 · photos, blog","zh":"第8季 Gold","category":"wow-gold","duration":275.73,"file":"media/audio/wow/wow-gold-004.m4a"},
+    {"id":"wow-gold-005","title":"Unit 2 · 电脑与网络 · song1","zh":"第8季 Gold","category":"wow-gold","duration":181.7,"file":"media/audio/wow/wow-gold-005.m4a"},
+    {"id":"wow-gold-006","title":"Unit 3 · 城镇与场所 · library","zh":"第8季 Gold","category":"wow-gold","duration":324.89,"file":"media/audio/wow/wow-gold-006.m4a"},
+    {"id":"wow-gold-007","title":"Unit 3 · 城镇与场所 · theater, hometown","zh":"第8季 Gold","category":"wow-gold","duration":346.6,"file":"media/audio/wow/wow-gold-007.m4a"},
+    {"id":"wow-gold-008","title":"Unit 3 · 城镇与场所 · song1","zh":"第8季 Gold","category":"wow-gold","duration":163.93,"file":"media/audio/wow/wow-gold-008.m4a"},
+    {"id":"wow-gold-009","title":"Unit 4 · 学校用品与场所 · library","zh":"第8季 Gold","category":"wow-gold","duration":332.48,"file":"media/audio/wow/wow-gold-009.m4a"},
+    {"id":"wow-gold-010","title":"Unit 4 · 学校用品与场所 · gym, cinema","zh":"第8季 Gold","category":"wow-gold","duration":252.29,"file":"media/audio/wow/wow-gold-010.m4a"},
+    {"id":"wow-gold-011","title":"Unit 4 · 学校用品与场所 · song1","zh":"第8季 Gold","category":"wow-gold","duration":161.86,"file":"media/audio/wow/wow-gold-011.m4a"},
+    {"id":"wow-gold-012","title":"Unit 5 · 衣服 · vest, belt","zh":"第8季 Gold","category":"wow-gold","duration":282.69,"file":"media/audio/wow/wow-gold-012.m4a"},
+    {"id":"wow-gold-013","title":"Unit 5 · 衣服 · helmet, bubble suit","zh":"第8季 Gold","category":"wow-gold","duration":276.42,"file":"media/audio/wow/wow-gold-013.m4a"},
+    {"id":"wow-gold-014","title":"Unit 5 · 衣服 · song1","zh":"第8季 Gold","category":"wow-gold","duration":162.65,"file":"media/audio/wow/wow-gold-014.m4a"},
+    {"id":"wow-gold-015","title":"Unit 6 · 食物与餐饮 · tea, coffee","zh":"第8季 Gold","category":"wow-gold","duration":364.61,"file":"media/audio/wow/wow-gold-015.m4a"},
+    {"id":"wow-gold-016","title":"Unit 6 · 食物与餐饮 · water, fizzy drinks","zh":"第8季 Gold","category":"wow-gold","duration":435.01,"file":"media/audio/wow/wow-gold-016.m4a"},
+    {"id":"wow-gold-017","title":"Unit 6 · 食物与餐饮 · song1","zh":"第8季 Gold","category":"wow-gold","duration":172.05,"file":"media/audio/wow/wow-gold-017.m4a"},
+    {"id":"wow-gold-018","title":"Unit 7 · 野生动物 · safari story1","zh":"第8季 Gold","category":"wow-gold","duration":263.85,"file":"media/audio/wow/wow-gold-018.m4a"},
+    {"id":"wow-gold-019","title":"Unit 7 · 野生动物 · safari story2","zh":"第8季 Gold","category":"wow-gold","duration":336.94,"file":"media/audio/wow/wow-gold-019.m4a"},
+    {"id":"wow-gold-020","title":"Unit 7 · 野生动物 · song1","zh":"第8季 Gold","category":"wow-gold","duration":185.58,"file":"media/audio/wow/wow-gold-020.m4a"},
+    {"id":"wow-gold-021","title":"Unit 8 · 世界与地理 · Australia, Europe","zh":"第8季 Gold","category":"wow-gold","duration":319.21,"file":"media/audio/wow/wow-gold-021.m4a"},
+    {"id":"wow-gold-022","title":"Unit 8 · 世界与地理 · Africa, continents","zh":"第8季 Gold","category":"wow-gold","duration":332.93,"file":"media/audio/wow/wow-gold-022.m4a"},
+    {"id":"wow-gold-023","title":"Unit 8 · 世界与地理 · song1","zh":"第8季 Gold","category":"wow-gold","duration":204.37,"file":"media/audio/wow/wow-gold-023.m4a"},
+    {"id":"wow-gold-024","title":"Unit 9 · 家庭 · family & friends story1","zh":"第8季 Gold","category":"wow-gold","duration":365.06,"file":"media/audio/wow/wow-gold-024.m4a"},
+    {"id":"wow-gold-025","title":"Unit 9 · 家庭 · family & friends story2","zh":"第8季 Gold","category":"wow-gold","duration":244.8,"file":"media/audio/wow/wow-gold-025.m4a"},
+    {"id":"wow-gold-026","title":"Unit 9 · 家庭 · song1","zh":"第8季 Gold","category":"wow-gold","duration":179.29,"file":"media/audio/wow/wow-gold-026.m4a"}
   ];
