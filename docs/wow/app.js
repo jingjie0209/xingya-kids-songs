@@ -36,6 +36,7 @@
     talk: ['talk'],
   };
   const songExcludedCategoryIds = [...animationCategoryIds, 'talk'];
+  const todayAnimationCategories = new Set(animationCategoryIds);
   const animationGroups = [
     { id: 'animation-wow', name: 'Wow English', categoryPrefixes: ['wow-'], icon: 'globe', color: '#d98543' },
     { id: 'animation-andy', name: 'Andy', categoryPrefixes: ['andy-'], icon: 'globe', color: '#7c9cd5' },
@@ -50,6 +51,7 @@
   const collectionTabIds = new Set(['songs', 'animation', 'peppa', 'talk']);
   let activeTab = 'songs';
   let songView = 'today';
+  let todayPickerSource = 'songs'; // 'songs' | 'animation'
   let activeEpisodeDetailId = null;
   let playerExpanded = false;
   let songs = [];
@@ -83,6 +85,7 @@
     songViewTabs: document.getElementById('songViewTabs'),
     todaySongsCount: document.getElementById('todaySongsCount'),
     todayPickerDialog: document.getElementById('todayPickerDialog'),
+    todayPickerTabs: document.getElementById('todayPickerTabs'),
     closeTodayPickerButton: document.getElementById('closeTodayPickerButton'),
     todayPickerSearch: document.getElementById('todayPickerSearch'),
     todayPickerList: document.getElementById('todayPickerList'),
@@ -323,7 +326,7 @@
     shuffleHistory = [];
     flushPlayTime();
     loadSong(queue[0].id, { autoplay: true, restart: true });
-    showToast(`播放今日儿歌 · ${queue.length} 首`);
+    showToast(`播放今日精听 · ${queue.length} 项`);
   }
 
   function checkinWeekSongs(weekNumber) {
@@ -1110,7 +1113,7 @@
 
   function renderSongViewTabs() {
     const entryCount = checkinPlanWeeks.reduce((sum, week) => sum + week.songs.length, 0);
-    els.todaySongsCount.textContent = `${todaySongIds().length}首`;
+    els.todaySongsCount.textContent = `${todaySongIds().length}项`;
     els.checkinPlanCount.textContent = `${checkinPlanWeeks.length}周 · ${entryCount}首`;
     els.allSongsCount.textContent = `${songs.length}首`;
     els.songViewTabs.hidden = activeTab !== 'songs';
@@ -1173,6 +1176,14 @@
     updateWeekPlayButtons();
   }
 
+  function todaySongSubtitle(song) {
+    const categoryName = categoryById.get(song.category)?.name || '';
+    if (todayAnimationCategories.has(song.category)) {
+      return `${song.zh || ''}${categoryName ? ' · ' + categoryName : ''}`;
+    }
+    return song.zh || '';
+  }
+
   function renderTodaySongs() {
     els.libraryHead.hidden = false;
     els.songViewTabs.hidden = false;
@@ -1185,7 +1196,7 @@
     const rows = list.map((song, index) => `
       <div class="song-row today-row" role="button" tabindex="0" data-song-id="${song.id}" data-index="${index}" data-display-number="${String(index + 1).padStart(2, '0')}" data-category="${song.category}">
         <span class="song-number">${String(index + 1).padStart(2, '0')}</span>
-        <span class="song-title-block"><strong>${song.title}</strong><span>${song.zh || ''}</span></span>
+        <span class="song-title-block"><strong>${song.title}</strong><span>${todaySongSubtitle(song)}</span></span>
         <span class="song-duration">${formatTime(song.duration)}</span>
         <button class="today-remove-button" type="button" data-today-remove="${song.id}" aria-label="从今日移除 ${song.title}" title="从今日移除">
           <svg><use href="#icon-close"></use></svg>
@@ -1197,16 +1208,16 @@
         <header class="today-board-head">
           <span class="today-board-date">${dateLabel} · 今日精听</span>
           <div class="today-board-copy">
-            <strong>${list.length ? `${list.length} 首要听的儿歌` : '今天还没有添加儿歌'}</strong>
+            <strong>${list.length ? `${list.length} 项今日精听内容` : '今天还没有添加内容'}</strong>
             <small>今日已听 ${formatCompactDuration(daily.totalMs)} · 清单每天自动清空，仅保存在当前设备</small>
           </div>
         </header>
         <div class="today-board-actions">
-          <button class="today-board-button is-primary" type="button" data-today-play="1">播放今日 ${list.length} 首</button>
-          <button class="today-board-button" type="button" data-today-open-picker="1">＋ 添加儿歌</button>
+          <button class="today-board-button is-primary" type="button" data-today-play="1">播放今日 ${list.length} 项</button>
+          <button class="today-board-button" type="button" data-today-open-picker="1">＋ 添加儿歌 / 熏听</button>
         </div>
         <div class="song-list">${rows}</div>
-        ${list.length ? '' : '<div class="today-empty">点「添加儿歌」，从全部儿歌里挑几首今天要精听的</div>'}
+        ${list.length ? '' : '<div class="today-empty">点「添加儿歌 / 熏听」，把今天要精听的儿歌和动画熏听挑进来</div>'}
       </section>`;
     bindSongRows();
     updateSongRows();
@@ -1827,20 +1838,37 @@
     updateProgressUI();
   });
 
+  function todayPickerPool() {
+    return todayPickerSource === 'animation'
+      ? allSongs.filter((song) => todayAnimationCategories.has(song.category))
+      : nurserySongs();
+  }
+
   function openTodayPicker() {
+    todayPickerSource = 'songs';
     els.todayPickerSearch.value = '';
     renderTodayPicker();
     if (!els.todayPickerDialog.open) els.todayPickerDialog.showModal();
   }
 
   function renderTodayPicker() {
+    els.todayPickerTabs.querySelectorAll('[data-today-source]').forEach((button) => {
+      const active = button.dataset.todaySource === todayPickerSource;
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
     const query = (els.todayPickerSearch.value || '').trim().toLowerCase();
     const chosen = new Set(todaySongIds());
-    const pool = nurserySongs().filter((song) => !query
+    const matched = todayPickerPool().filter((song) => !query
       || song.title.toLowerCase().includes(query)
       || (song.zh || '').toLowerCase().includes(query)
-      || song.id.toLowerCase().includes(query));
-    els.todayPickerList.innerHTML = pool.length ? pool.map((song) => {
+      || song.id.toLowerCase().includes(query)
+      || (categoryById.get(song.category)?.name || '').toLowerCase().includes(query));
+    // Cap the rendered rows so a short query over 1600 animation tracks cannot
+    // grow the list (or the page) and stays responsive on phones.
+    const limit = todayPickerSource === 'animation' ? 80 : 200;
+    const shown = matched.slice(0, limit);
+    const rows = shown.map((song) => {
       const added = chosen.has(song.id);
       return `
       <button class="today-pick-row ${added ? 'is-added' : ''}" type="button" data-today-add="${song.id}" ${added ? 'disabled' : ''}>
@@ -1848,9 +1876,21 @@
         <span class="today-pick-meta">${categoryById.get(song.category)?.name || ''} · ${formatTime(song.duration)}</span>
         <span class="today-pick-action">${added ? '已在今日' : '＋ 添加'}</span>
       </button>`;
-    }).join('') : '<div class="today-picker-empty">没有找到匹配的儿歌</div>';
-    els.todayPickerCount.textContent = `今日已选 ${chosen.size} 首`;
+    }).join('');
+    els.todayPickerList.innerHTML = (shown.length ? rows : '<div class="today-picker-empty">没有找到匹配的内容</div>')
+      + (matched.length > limit
+        ? `<div class="today-picker-note">共 ${matched.length} 条，仅显示前 ${limit} 条，继续输入可缩小范围</div>`
+        : '');
+    els.todayPickerCount.textContent = `今日已选 ${chosen.size} 项`;
   }
+
+  els.todayPickerTabs.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-today-source]');
+    if (!button) return;
+    todayPickerSource = button.dataset.todaySource === 'animation' ? 'animation' : 'songs';
+    els.todayPickerSearch.value = '';
+    renderTodayPicker();
+  });
 
   els.closeTodayPickerButton.addEventListener('click', () => els.todayPickerDialog.close());
   els.todayPickerDialog.addEventListener('click', (event) => {

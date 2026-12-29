@@ -2841,13 +2841,43 @@ body.episode-detail-open .episode-page {
 }
 
 /* ---- 添加今日儿歌弹窗 --------------------------------------------------- */
-.today-picker-modal { width: min(640px, calc(100% - 28px)); }
-.today-picker-modal .modal-head { padding-bottom: 12px; }
-
+/* Fixed-size picker: searching never grows the dialog or the page. */
+.today-picker-modal {
+  width: min(640px, calc(100% - 28px));
+  height: min(86vh, 720px);
+  height: min(86dvh, 720px);
+  max-height: min(86vh, 720px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.today-picker-modal .modal-head { flex: 0 0 auto; padding-bottom: 12px; }
+.today-picker-tabs {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 8px;
+  padding: 0 32px 12px;
+}
+.today-picker-tab {
+  min-height: 34px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .7);
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 650;
+}
+.today-picker-tab.is-active {
+  border-color: var(--navy);
+  background: var(--navy);
+  color: #fff;
+}
 .today-picker-search {
+  flex: 0 0 auto;
   padding: 0 32px 14px;
 }
-
 .today-picker-search input {
   width: 100%;
   min-height: 44px;
@@ -2856,18 +2886,28 @@ body.episode-detail-open .episode-page {
   border-radius: 14px;
   background: rgba(255, 255, 255, .8);
   color: var(--ink);
-  font-size: 13px;
+  /* iOS Safari zooms the whole page when a focused input is under 16px. */
+  font-size: 16px;
   outline: none;
 }
 
 .today-picker-search input:focus { border-color: var(--teal); }
-.today-picker-search input::placeholder { color: var(--muted); }
+.today-picker-search input::placeholder { color: var(--muted); font-size: 13px; }
 
 .today-picker-list {
-  max-height: min(52vh, 460px);
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: none;
   padding: 0 32px;
   overflow-y: auto;
+  overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
+}
+.today-picker-note {
+  padding: 12px 4px 16px;
+  color: var(--muted);
+  font-size: 11px;
+  text-align: center;
 }
 
 .today-pick-row {
@@ -2935,6 +2975,7 @@ body.episode-detail-open .episode-page {
 
 .today-picker-foot {
   display: flex;
+  flex: 0 0 auto;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
@@ -2950,6 +2991,7 @@ body.episode-detail-open .episode-page {
   .library .song-row.today-row { grid-template-columns: 30px minmax(0, 1fr) auto 28px 31px; gap: 5px; padding-inline: 9px; }
   .library .song-row.today-row > .today-remove-button { width: 28px; height: 28px; }
   .today-picker-modal .modal-head { padding: 22px 18px 12px; }
+  .today-picker-tabs { padding: 0 18px 12px; }
   .today-picker-search { padding: 0 18px 12px; }
   .today-picker-list { padding: 0 18px; }
   .today-picker-foot { padding: 14px 18px 22px; flex-wrap: wrap; }
