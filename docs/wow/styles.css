@@ -2893,7 +2893,10 @@ body.episode-detail-open .episode-page {
 }
 
 /* Grouped picker: fixed size, inner scroll, one tap per row. */
-.today-picker-modal {
+/* A bare `display:flex` here would beat the UA `dialog:not([open])` rule and
+   leave an empty dialog box on the page while closed; only style it when open. */
+.today-picker-modal:not([open]) { display: none; }
+.today-picker-modal[open] {
   width: min(560px, calc(100% - 28px));
   height: min(86vh, 720px);
   height: min(86dvh, 720px);
