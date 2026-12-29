@@ -2841,167 +2841,53 @@ body.episode-detail-open .episode-page {
 }
 
 /* ---- 添加今日儿歌弹窗 --------------------------------------------------- */
-/* Fixed-size picker: searching never grows the dialog or the page. */
-.today-picker-modal {
-  width: min(640px, calc(100% - 28px));
-  height: min(86vh, 720px);
-  height: min(86dvh, 720px);
-  max-height: min(86vh, 720px);
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-.today-picker-toolbar {
-  display: flex;
-  flex: 0 0 auto;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 20px 32px 14px;
-}
-.today-picker-tabs {
-  display: flex;
-  flex: 0 0 auto;
-  gap: 8px;
-  padding: 0;
-}
-.today-picker-close { width: 34px; height: 34px; flex: 0 0 auto; }
-.today-picker-close svg { width: 16px; height: 16px; }
-.today-picker-tab {
-  min-height: 34px;
-  padding: 0 16px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, .7);
-  color: var(--muted);
-  cursor: pointer;
-  font-size: 12px;
-  font-weight: 650;
-}
-.today-picker-tab.is-active {
-  border-color: var(--navy);
-  background: var(--navy);
-  color: #fff;
-}
-.today-picker-search {
-  flex: 0 0 auto;
-  padding: 0 32px 14px;
-}
-.today-picker-search input {
-  width: 100%;
-  min-height: 44px;
-  padding: 0 16px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: rgba(255, 255, 255, .8);
-  color: var(--ink);
-  /* iOS Safari zooms the whole page when a focused input is under 16px. */
-  font-size: 16px;
-  outline: none;
-}
-
-.today-picker-search input:focus { border-color: var(--teal); }
-.today-picker-search input::placeholder { color: var(--muted); font-size: 13px; }
-
-.today-picker-list {
-  flex: 1 1 auto;
-  min-height: 0;
-  max-height: none;
-  padding: 0 32px;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  -webkit-overflow-scrolling: touch;
-}
-.today-picker-note {
-  padding: 12px 4px 16px;
-  color: var(--muted);
-  font-size: 11px;
-  text-align: center;
-}
-
-.today-pick-row {
-  display: grid;
-  width: 100%;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 4px 12px;
-  padding: 11px 4px;
-  border: 0;
-  border-bottom: 1px solid rgba(23, 43, 69, .06);
-  background: transparent;
-  cursor: pointer;
-  text-align: left;
-}
-
-.today-pick-row:hover { background: rgba(88, 182, 167, .06); }
-.today-pick-row.is-added { cursor: default; opacity: .58; }
-.today-pick-copy { min-width: 0; grid-column: 1; }
-.today-pick-copy strong {
-  display: block;
-  overflow: hidden;
-  font-size: 13px;
-  font-weight: 660;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.today-pick-copy small {
-  display: block;
-  overflow: hidden;
-  margin-top: 3px;
-  color: var(--muted);
-  font-size: 10px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.today-pick-meta {
-  grid-column: 1;
-  color: var(--muted);
-  font-size: 10px;
-}
-.today-pick-action {
-  grid-column: 2;
-  grid-row: 1 / span 2;
-  min-width: 66px;
-  padding: 7px 10px;
-  border-radius: 999px;
-  background: rgba(88, 182, 167, .13);
-  color: #2c8a7c;
-  font-size: 11px;
-  font-weight: 700;
-  text-align: center;
-}
-.today-pick-row.is-added .today-pick-action {
-  background: rgba(23, 43, 69, .06);
-  color: var(--muted);
-}
-
-.today-picker-empty {
-  padding: 30px 0;
-  color: var(--muted);
-  font-size: 12px;
-  text-align: center;
-}
-
-.today-picker-foot {
-  display: flex;
-  flex: 0 0 auto;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 16px 32px 26px;
-  color: var(--muted);
-  font-size: 11px;
-}
-
 @media (max-width: 560px) {
   .today-board-head { padding: 16px 14px 12px; }
   .today-board-copy strong { font-size: 17px; }
   .today-board-actions { padding: 12px 14px; }
   .library .song-row.today-row { grid-template-columns: 30px minmax(0, 1fr) auto 28px 31px; gap: 5px; padding-inline: 9px; }
   .library .song-row.today-row > .today-remove-button { width: 28px; height: 28px; }
-  .today-picker-toolbar { padding: 14px 18px 12px; }
-  .today-picker-search { padding: 0 18px 12px; }
-  .today-picker-list { padding: 0 18px; }
-  .today-picker-foot { padding: 14px 18px 22px; flex-wrap: wrap; }
-  .today-pick-action { min-width: 58px; padding: 6px 8px; }
+}
+
+.today-confirm-modal {
+  width: min(360px, calc(100% - 40px));
+  border-radius: 24px;
+  overflow: hidden;
+}
+.today-confirm-copy {
+  padding: 30px 26px 22px;
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.9;
+  text-align: center;
+}
+.today-confirm-copy strong {
+  display: block;
+  margin: 6px 0;
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.today-confirm-actions {
+  display: flex;
+  gap: 10px;
+  padding: 0 26px 26px;
+}
+.today-confirm-button {
+  flex: 1;
+  min-height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .75);
+  color: var(--ink-soft);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 650;
+}
+.today-confirm-button.is-primary {
+  border-color: var(--navy);
+  background: var(--navy);
+  color: #fff;
 }
