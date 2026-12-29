@@ -12,7 +12,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon-v3.png?v=33">
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v3.png?v=33">
-  <link rel="stylesheet" href="styles.css?v=148">
+  <link rel="stylesheet" href="styles.css?v=149">
   <title>baby专属</title>
 </head>
 <body>
@@ -229,18 +229,14 @@
   </div>
 
   <dialog class="modal today-picker-modal" id="todayPickerDialog">
-    <div class="modal-head">
-      <div>
-        <span class="section-kicker">TODAY'S SONGS</span>
-        <h2>添加到今日精听</h2>
+    <div class="today-picker-toolbar">
+      <div class="today-picker-tabs" id="todayPickerTabs" role="tablist" aria-label="添加来源">
+        <button class="today-picker-tab is-active" type="button" role="tab" data-today-source="songs" aria-selected="true">儿歌</button>
+        <button class="today-picker-tab" type="button" role="tab" data-today-source="animation" aria-selected="false">动画熏听</button>
       </div>
-      <button class="round-close" id="closeTodayPickerButton" type="button" aria-label="关闭">
+      <button class="round-close today-picker-close" id="closeTodayPickerButton" type="button" aria-label="关闭">
         <svg><use href="#icon-close"></use></svg>
       </button>
-    </div>
-    <div class="today-picker-tabs" id="todayPickerTabs" role="tablist" aria-label="添加来源">
-      <button class="today-picker-tab is-active" type="button" role="tab" data-today-source="songs" aria-selected="true">儿歌</button>
-      <button class="today-picker-tab" type="button" role="tab" data-today-source="animation" aria-selected="false">动画熏听</button>
     </div>
     <div class="today-picker-search">
       <input id="todayPickerSearch" type="search" placeholder="搜索名称、单元或关键词" autocomplete="off" aria-label="搜索儿歌或动画熏听">
@@ -338,8 +334,8 @@
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <audio id="audio" preload="auto" playsinline></audio>
 
-  <script src="songs.js?v=148"></script>
-  <script src="checkin-songs.js?v=148"></script>
-  <script src="app.js?v=148"></script>
+  <script src="songs.js?v=149"></script>
+  <script src="checkin-songs.js?v=149"></script>
+  <script src="app.js?v=149"></script>
 </body>
 </html>
