@@ -310,6 +310,14 @@ window.SSS_CHECKIN_EXTRA_SONGS = [
     "category": "food",
     "duration": 78.81,
     "file": "media/audio/sss-checkin/dumplings-reading.m4a"
+  },
+  {
+    "id": "checkin-supermarket-song",
+    "title": "Supermarket Song",
+    "zh": "超市购物 · 买水果和零食",
+    "category": "food",
+    "duration": 85.29,
+    "file": "media/audio/sss-checkin/supermarket-song.mp3"
   }
 ];
 
@@ -839,6 +847,18 @@ window.SSS_CHECKIN_PLAN_WEEKS = [
         "title": "Five Little Pumpkins",
         "no": 1,
         "songId": "checkin-five-little-pumpkins"
+      }
+    ]
+  },
+  {
+    "week": 27,
+    "theme": "超市购物：买水果和零食",
+    "songs": [
+      {
+        "sourceId": "plan-w26-01",
+        "title": "Supermarket Song",
+        "no": 1,
+        "songId": "checkin-supermarket-song"
       }
     ]
   }
