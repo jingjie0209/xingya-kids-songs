@@ -49,7 +49,7 @@
   const checkinPlanWeeks = window.SSS_CHECKIN_PLAN_WEEKS || [];
   const collectionTabIds = new Set(['songs', 'animation', 'peppa', 'talk']);
   let activeTab = 'songs';
-  let songView = 'checkin';
+  let songView = 'today';
   let activeEpisodeDetailId = null;
   let playerExpanded = false;
   let songs = [];
@@ -67,6 +67,7 @@
     volume: 'xingya-volume-v2',
     muted: 'xingya-muted-v2',
     favorites: 'xingya-favorite-songs-v1',
+    todaySongs: 'xingya-today-songs-v1',
   };
 
   const MODES = {
@@ -80,6 +81,12 @@
     playlistGroups: document.getElementById('playlistGroups'),
     filterRow: document.getElementById('filterRow'),
     songViewTabs: document.getElementById('songViewTabs'),
+    todaySongsCount: document.getElementById('todaySongsCount'),
+    todayPickerDialog: document.getElementById('todayPickerDialog'),
+    closeTodayPickerButton: document.getElementById('closeTodayPickerButton'),
+    todayPickerSearch: document.getElementById('todayPickerSearch'),
+    todayPickerList: document.getElementById('todayPickerList'),
+    todayPickerCount: document.getElementById('todayPickerCount'),
     checkinPlanCount: document.getElementById('checkinPlanCount'),
     allSongsCount: document.getElementById('allSongsCount'),
     libraryHead: document.querySelector('.library-head'),
@@ -216,7 +223,26 @@
     return new Set(Array.isArray(value) ? value.filter((id) => available.has(id)) : []);
   }
 
+  function normalizeTodaySongs(value) {
+    const result = {};
+    if (!value || typeof value !== 'object') return result;
+    const available = new Set(allSongs.map((song) => song.id));
+    for (const [date, ids] of Object.entries(value)) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !Array.isArray(ids)) continue;
+      const seen = new Set();
+      const clean = [];
+      for (const id of ids) {
+        if (typeof id !== 'string' || !available.has(id) || seen.has(id)) continue;
+        seen.add(id);
+        clean.push(id);
+      }
+      if (clean.length) result[date] = clean;
+    }
+    return result;
+  }
+
   let favoriteSongIds = normalizeFavoriteIds(readJSON(STORAGE.favorites, []));
+  let todaySongsByDate = normalizeTodaySongs(readJSON(STORAGE.todaySongs, {}));
   let playbackQueueIds = null;
   let playbackQueueKind = null;
   let activeCheckinWeek = null;
@@ -245,6 +271,60 @@
   let toastTimer = null;
   let shuffleQueue = [];
   let shuffleHistory = [];
+
+  function todaySongIds() {
+    return todaySongsByDate[dayKey()] || [];
+  }
+
+  function todaySongList() {
+    return todaySongIds().map((id) => songById.get(id)).filter(Boolean);
+  }
+
+  function persistTodaySongs() {
+    writeJSON(STORAGE.todaySongs, todaySongsByDate);
+  }
+
+  function addTodaySong(id) {
+    if (!songById.has(id)) return false;
+    const key = dayKey();
+    const ids = todaySongsByDate[key] || [];
+    if (ids.includes(id)) return false;
+    todaySongsByDate[key] = [...ids, id];
+    persistTodaySongs();
+    return true;
+  }
+
+  function removeTodaySong(id) {
+    const key = dayKey();
+    const ids = todaySongsByDate[key] || [];
+    if (!ids.includes(id)) return false;
+    const next = ids.filter((item) => item !== id);
+    if (next.length) todaySongsByDate[key] = next;
+    else delete todaySongsByDate[key];
+    persistTodaySongs();
+    if (playbackQueueKind === 'today') {
+      playbackQueueIds = next.length ? next : null;
+      if (!next.length) playbackQueueKind = null;
+    }
+    return true;
+  }
+
+  function playTodaySongs() {
+    const queue = todaySongList();
+    if (!queue.length) {
+      openTodayPicker();
+      return;
+    }
+    playbackQueueIds = queue.map((song) => song.id);
+    playbackQueueKind = 'today';
+    checkinWeekLoop = false;
+    activeCheckinWeek = null;
+    shuffleQueue = [];
+    shuffleHistory = [];
+    flushPlayTime();
+    loadSong(queue[0].id, { autoplay: true, restart: true });
+    showToast(`播放今日儿歌 · ${queue.length} 首`);
+  }
 
   function checkinWeekSongs(weekNumber) {
     const week = checkinPlanWeeks.find((item) => item.week === Number(weekNumber));
@@ -339,6 +419,7 @@
   function playbackSongs() {
     if (playbackQueueIds) return playbackQueueIds.map((id) => songById.get(id)).filter(Boolean);
     if (activeTab === 'songs' && songView === 'checkin') return checkinQueueSongs();
+    if (activeTab === 'songs' && songView === 'today') return todaySongList();
     const visible = visibleQueueSongs();
     return visible.length ? visible : songs;
   }
@@ -921,6 +1002,17 @@
           toggleFavorite(favoriteButton.dataset.favoriteId);
           return;
         }
+        const todayRemoveButton = target?.closest('[data-today-remove]');
+        if (todayRemoveButton) {
+          event.stopPropagation();
+          const removedId = todayRemoveButton.dataset.todayRemove;
+          const removedSong = songById.get(removedId);
+          if (removeTodaySong(removedId)) {
+            showToast(`已从今日移除 · ${removedSong?.title || ''}`);
+            renderSongsView();
+          }
+          return;
+        }
         if (activeTab === 'peppa' && !target?.closest('.song-play-button')) {
           openEpisodeDetail(id);
           return;
@@ -928,7 +1020,10 @@
         setPlayerExpanded(true);
         if (id === currentSongId) togglePlayback();
         else {
-          if (activeTab === 'songs' && songView === 'checkin') {
+          if (activeTab === 'songs' && songView === 'today') {
+            playbackQueueIds = todaySongIds();
+            playbackQueueKind = 'today';
+          } else if (activeTab === 'songs' && songView === 'checkin') {
             if (checkinWeekLoop && activeCheckinWeek) {
               playbackQueueIds = checkinWeekSongs(activeCheckinWeek).map((song) => song.id);
               playbackQueueKind = 'checkin-week';
@@ -1015,6 +1110,7 @@
 
   function renderSongViewTabs() {
     const entryCount = checkinPlanWeeks.reduce((sum, week) => sum + week.songs.length, 0);
+    els.todaySongsCount.textContent = `${todaySongIds().length}首`;
     els.checkinPlanCount.textContent = `${checkinPlanWeeks.length}周 · ${entryCount}首`;
     els.allSongsCount.textContent = `${songs.length}首`;
     els.songViewTabs.hidden = activeTab !== 'songs';
@@ -1077,8 +1173,57 @@
     updateWeekPlayButtons();
   }
 
+  function renderTodaySongs() {
+    els.libraryHead.hidden = false;
+    els.songViewTabs.hidden = false;
+    els.filterRow.hidden = true;
+    els.playlistGroups.hidden = false;
+    renderSongViewTabs();
+    const list = todaySongList();
+    const now = new Date();
+    const dateLabel = `${now.getMonth() + 1}月${now.getDate()}日`;
+    const rows = list.map((song, index) => `
+      <div class="song-row today-row" role="button" tabindex="0" data-song-id="${song.id}" data-index="${index}" data-display-number="${String(index + 1).padStart(2, '0')}" data-category="${song.category}">
+        <span class="song-number">${String(index + 1).padStart(2, '0')}</span>
+        <span class="song-title-block"><strong>${song.title}</strong><span>${song.zh || ''}</span></span>
+        <span class="song-duration">${formatTime(song.duration)}</span>
+        <button class="today-remove-button" type="button" data-today-remove="${song.id}" aria-label="从今日移除 ${song.title}" title="从今日移除">
+          <svg><use href="#icon-close"></use></svg>
+        </button>
+        <span class="song-play-button" aria-hidden="true"><svg><use href="#icon-play"></use></svg></span>
+      </div>`).join('');
+    els.playlistGroups.innerHTML = `
+      <section class="song-group today-board-group">
+        <header class="today-board-head">
+          <span class="today-board-date">${dateLabel} · 今日精听</span>
+          <div class="today-board-copy">
+            <strong>${list.length ? `${list.length} 首要听的儿歌` : '今天还没有添加儿歌'}</strong>
+            <small>今日已听 ${formatCompactDuration(daily.totalMs)} · 清单每天自动清空，仅保存在当前设备</small>
+          </div>
+        </header>
+        <div class="today-board-actions">
+          <button class="today-board-button is-primary" type="button" data-today-play="1">播放今日 ${list.length} 首</button>
+          <button class="today-board-button" type="button" data-today-open-picker="1">＋ 添加儿歌</button>
+        </div>
+        <div class="song-list">${rows}</div>
+        ${list.length ? '' : '<div class="today-empty">点「添加儿歌」，从全部儿歌里挑几首今天要精听的</div>'}
+      </section>`;
+    bindSongRows();
+    updateSongRows();
+    updateCountsUI();
+    updateFavoritesUI();
+    updatePlaybackButtons();
+    els.playlistGroups.querySelectorAll('[data-today-play]').forEach((button) => {
+      button.addEventListener('click', playTodaySongs);
+    });
+    els.playlistGroups.querySelectorAll('[data-today-open-picker]').forEach((button) => {
+      button.addEventListener('click', openTodayPicker);
+    });
+  }
+
   function renderSongsView() {
-    if (songView === 'checkin') renderCheckinPlan();
+    if (songView === 'today') renderTodaySongs();
+    else if (songView === 'checkin') renderCheckinPlan();
     else renderPlaylist();
   }
 
@@ -1421,6 +1566,10 @@
   }
 
   function playAll() {
+    if (activeTab === 'songs' && songView === 'today') {
+      playTodaySongs();
+      return;
+    }
     if (activeTab === 'songs' && songView === 'checkin') {
       const queue = checkinQueueSongs();
       if (!queue.length) return;
@@ -1678,6 +1827,47 @@
     updateProgressUI();
   });
 
+  function openTodayPicker() {
+    els.todayPickerSearch.value = '';
+    renderTodayPicker();
+    if (!els.todayPickerDialog.open) els.todayPickerDialog.showModal();
+  }
+
+  function renderTodayPicker() {
+    const query = (els.todayPickerSearch.value || '').trim().toLowerCase();
+    const chosen = new Set(todaySongIds());
+    const pool = nurserySongs().filter((song) => !query
+      || song.title.toLowerCase().includes(query)
+      || (song.zh || '').toLowerCase().includes(query)
+      || song.id.toLowerCase().includes(query));
+    els.todayPickerList.innerHTML = pool.length ? pool.map((song) => {
+      const added = chosen.has(song.id);
+      return `
+      <button class="today-pick-row ${added ? 'is-added' : ''}" type="button" data-today-add="${song.id}" ${added ? 'disabled' : ''}>
+        <span class="today-pick-copy"><strong>${song.title}</strong><small>${song.zh || ''}</small></span>
+        <span class="today-pick-meta">${categoryById.get(song.category)?.name || ''} · ${formatTime(song.duration)}</span>
+        <span class="today-pick-action">${added ? '已在今日' : '＋ 添加'}</span>
+      </button>`;
+    }).join('') : '<div class="today-picker-empty">没有找到匹配的儿歌</div>';
+    els.todayPickerCount.textContent = `今日已选 ${chosen.size} 首`;
+  }
+
+  els.closeTodayPickerButton.addEventListener('click', () => els.todayPickerDialog.close());
+  els.todayPickerDialog.addEventListener('click', (event) => {
+    if (event.target === els.todayPickerDialog) els.todayPickerDialog.close();
+  });
+  els.todayPickerSearch.addEventListener('input', renderTodayPicker);
+  els.todayPickerList.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-today-add]');
+    if (!button) return;
+    const id = button.dataset.todayAdd;
+    if (!addTodaySong(id)) return;
+    if (playbackQueueKind === 'today') playbackQueueIds = todaySongIds();
+    renderTodayPicker();
+    renderSongsView();
+    showToast(`已加入今日 · ${songById.get(id)?.title || ''}`);
+  });
+
   // Filtering chips are re-rendered when a collection changes. Bind on the
   // stable parent row so category clicks remain reliable after re-render.
   const selectFilterChip = (chip) => {
@@ -1882,8 +2072,13 @@
     else updateProgressUI();
   });
 
+  let renderedTodayKey = dayKey();
   window.setInterval(() => {
     ensureToday();
+    if (renderedTodayKey !== dayKey()) {
+      renderedTodayKey = dayKey();
+      if (activeTab === 'songs' && songView === 'today') renderSongsView();
+    }
     if (!audio.paused && audio.readyState >= 1) {
       flushPlayTime();
       if (audio.currentTime >= 1) markPlaySession();
