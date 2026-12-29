@@ -1920,7 +1920,7 @@
         const id = button.dataset.todayAdd;
         if (addTodaySong(id)) {
           if (playbackQueueKind === 'today') playbackQueueIds = todaySongIds();
-          renderSongsView();
+          renderSongViewTabs();
           showToast(`已加入今日 · ${songById.get(id)?.title || ''}`);
         }
         renderTodayPicker();
@@ -1935,13 +1935,37 @@
     if (!els.todayPickerDialog.open) els.todayPickerDialog.showModal();
   }
 
-  function closeTodayPicker() {
-    if (els.todayPickerDialog.open) els.todayPickerDialog.close();
+  // Closing a <dialog> synchronously inside a click handler can make WebKit
+  // re-hit-test the tap after the top layer disappears, activating whatever
+  // control sits underneath (the 全部儿歌 tab).  Swallow that trailing click
+  // and close only after the current event has finished dispatching.
+  function shieldDialogClose() {
+    const shield = document.createElement('div');
+    shield.className = 'today-close-shield';
+    shield.setAttribute('aria-hidden', 'true');
+    shield.addEventListener('click', (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      shield.remove();
+    }, true);
+    document.body.appendChild(shield);
+    window.setTimeout(() => shield.remove(), 400);
+  }
+
+  function closeTodayPicker(event) {
+    if (event) { event.preventDefault(); event.stopPropagation(); }
+    if (!els.todayPickerDialog.open) return;
+    shieldDialogClose();
+    window.requestAnimationFrame(() => {
+      els.todayPickerDialog.close();
+      if (activeTab === 'songs' && songView !== 'today') songView = 'today';
+      renderSongsView();
+    });
   }
 
   els.closeTodayPickerButton.addEventListener('click', closeTodayPicker);
   els.todayPickerDialog.addEventListener('click', (event) => {
-    if (event.target === els.todayPickerDialog) closeTodayPicker();
+    if (event.target === els.todayPickerDialog) closeTodayPicker(event);
   });
 
   // The dock button keeps the one-tap "add current playback" shortcut.
@@ -1952,24 +1976,27 @@
     if (!els.todayConfirmDialog.open) els.todayConfirmDialog.showModal();
   }
 
-  function closeTodayConfirm() {
-    if (els.todayConfirmDialog.open) els.todayConfirmDialog.close();
+  function closeTodayConfirm(event) {
+    if (event) { event.preventDefault(); event.stopPropagation(); }
+    if (!els.todayConfirmDialog.open) return;
+    shieldDialogClose();
+    window.requestAnimationFrame(() => els.todayConfirmDialog.close());
   }
 
   els.addTodayButton.addEventListener('click', openTodayConfirm);
   els.cancelTodayConfirmButton.addEventListener('click', closeTodayConfirm);
   els.todayConfirmDialog.addEventListener('click', (event) => {
-    if (event.target === els.todayConfirmDialog) closeTodayConfirm();
+    if (event.target === els.todayConfirmDialog) closeTodayConfirm(event);
   });
-  els.acceptTodayConfirmButton.addEventListener('click', () => {
+  els.acceptTodayConfirmButton.addEventListener('click', (event) => {
     const id = currentSongId;
     if (!id || !addTodaySong(id)) {
-      closeTodayConfirm();
+      closeTodayConfirm(event);
       showToast('已经在今日清单里了');
       return;
     }
     if (playbackQueueKind === 'today') playbackQueueIds = todaySongIds();
-    closeTodayConfirm();
+    closeTodayConfirm(event);
     renderSongsView();
     if (els.todayPickerDialog.open) renderTodayPicker();
     showToast(`已加入今日 · ${songById.get(id)?.title || ''}`);

@@ -3006,3 +3006,12 @@ body.episode-detail-open .episode-page {
   .today-picker-list { padding: 0 16px; }
   .today-picker-foot { flex-direction: column; align-items: flex-start; gap: 4px; padding: 12px 16px 16px; }
 }
+
+/* Eat the trailing click when a dialog closes, so the tap cannot land on the
+   tab bar underneath (iOS Safari re-hit-tests after the top layer disappears). */
+.today-close-shield {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: transparent;
+}
