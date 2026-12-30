@@ -765,6 +765,60 @@ svg {
   font-size: 10px;
 }
 
+/* [PATCH v148] Collapsible check-in weeks: the header copy toggles the song
+   list, weeks start folded so the current week is reachable without scrolling. */
+.checkin-week-toggle {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: inherit;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.checkin-week-toggle:focus-visible {
+  outline: 2px solid #e88065;
+  outline-offset: 4px;
+}
+
+.checkin-week-chevron {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  color: var(--muted);
+  transition: transform .2s ease, color .2s ease;
+}
+
+.checkin-week-group.is-open .checkin-week-chevron {
+  transform: rotate(180deg);
+  color: #b65b5b;
+}
+
+/* Only visually hidden: row.hidden stays false, so the playback queue still
+   contains every week's songs and play-all / shuffle keep working. */
+.checkin-week-group:not(.is-open) .checkin-week-list {
+  display: none;
+}
+
+.checkin-week-group:not(.is-open) .checkin-week-head {
+  border-bottom-color: transparent;
+}
+
 .library-head[hidden],
 .filter-row[hidden] {
   display: none !important;

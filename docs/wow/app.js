@@ -221,6 +221,9 @@
   let playbackQueueKind = null;
   let activeCheckinWeek = null;
   let checkinWeekLoop = false;
+  // [PATCH v148] Check-in weeks start collapsed; this set only tracks the ones
+  // the user opened, and survives re-renders (tab switches, view changes).
+  const expandedCheckinWeeks = new Set();
   let playCounts = normalizeCounts(readJSON(STORAGE.counts, readJSON('xingya-play-counts-v1', {})));
   let daily = normalizeDaily(readJSON(STORAGE.daily, readJSON('xingya-daily-stats-v1', null)));
   let savedCurrentSong = storedValue(STORAGE.current, 'xingya-current-song-v1');
@@ -1033,6 +1036,10 @@
     renderSongViewTabs();
     let globalIndex = 0;
     const groups = checkinPlanWeeks.map((week) => {
+      // [PATCH v148] Each week is a collapsible section, folded by default so
+      // the user's current week (20+) is reachable without long scrolling.
+      const weekNumber = Number(week.week);
+      const expanded = expandedCheckinWeeks.has(weekNumber);
       const rows = week.songs.map((entry) => {
         const song = songById.get(entry.songId);
         if (!song) return '';
@@ -1048,23 +1055,38 @@
           </div>`;
       }).join('');
       return `
-        <section class="song-group checkin-week-group" data-group-category="checkin-week-${week.week}">
+        <section class="song-group checkin-week-group${expanded ? ' is-open' : ''}" data-group-category="checkin-week-${week.week}">
           <header class="checkin-week-head">
-            <span class="checkin-week-number">第 ${week.week} 周</span>
-            <div class="checkin-week-copy">
-              <strong>${week.theme}</strong>
-              <small>${week.songs.length} 首计划歌曲</small>
-            </div>
+            <button class="checkin-week-toggle" type="button" data-toggle-week="${week.week}" aria-expanded="${expanded}" aria-controls="checkin-week-list-${week.week}">
+              <span class="checkin-week-number">第 ${week.week} 周</span>
+              <span class="checkin-week-copy">
+                <strong>${week.theme}</strong>
+                <small>${week.songs.length} 首计划歌曲</small>
+              </span>
+              <svg class="checkin-week-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+            </button>
             <button class="checkin-week-play" type="button" data-play-week="${week.week}" aria-label="循环播放第 ${week.week} 周" title="循环播放第 ${week.week} 周">
               <svg><use href="#icon-play"></use></svg><span>播放本周</span>
             </button>
           </header>
-          <div class="song-list">${rows}</div>
+          <div class="song-list checkin-week-list" id="checkin-week-list-${week.week}">${rows}</div>
         </section>`;
     }).join('');
     els.playlistGroups.innerHTML = groups;
     bindSongRows();
     updateSongRows();
+    els.playlistGroups.querySelectorAll('[data-toggle-week]').forEach((button) => {
+      button.addEventListener('click', (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        const weekNumber = Number(button.dataset.toggleWeek);
+        const expanded = !expandedCheckinWeeks.has(weekNumber);
+        if (expanded) expandedCheckinWeeks.add(weekNumber);
+        else expandedCheckinWeeks.delete(weekNumber);
+        button.closest('.checkin-week-group')?.classList.toggle('is-open', expanded);
+        button.setAttribute('aria-expanded', String(expanded));
+      });
+    });
     els.playlistGroups.querySelectorAll('[data-play-week]').forEach((button) => {
       button.addEventListener('click', (event) => {
         event.stopPropagation();
