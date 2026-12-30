@@ -12,7 +12,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon-v3.png?v=33">
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v3.png?v=33">
-  <link rel="stylesheet" href="styles.css?v=153">
+  <link rel="stylesheet" href="styles.css?v=145">
   <title>baby专属</title>
 </head>
 <body>
@@ -148,10 +148,7 @@
       <section class="library" aria-label="儿歌歌单">
         <div class="library-head">
           <div class="song-view-tabs" id="songViewTabs" role="tablist" aria-label="儿歌内容切换">
-            <button class="song-view-tab is-active" type="button" role="tab" data-song-view="today" aria-selected="true">
-              <span>今日儿歌</span><small id="todaySongsCount">0首</small>
-            </button>
-            <button class="song-view-tab" type="button" role="tab" data-song-view="checkin" aria-selected="false">
+            <button class="song-view-tab is-active" type="button" role="tab" data-song-view="checkin" aria-selected="true">
               <span>打卡计划</span><small id="checkinPlanCount">10周 · 39首</small>
             </button>
             <button class="song-view-tab" type="button" role="tab" data-song-view="all" aria-selected="false">
@@ -216,10 +213,6 @@
       </div>
 
       <div class="dock-tools">
-        <button class="mode-button" id="addTodayButton" type="button" aria-label="加入今日精听" title="加入今日精听">
-          <svg><use href="#icon-check"></use></svg>
-          <span>＋今日</span>
-        </button>
         <button class="mode-button" id="modeButton" type="button" aria-label="播放模式：顺序播放">
           <svg id="modeIcon"><use href="#icon-order"></use></svg>
           <span id="modeLabel">顺序</span>
@@ -231,28 +224,6 @@
       </div>
     </footer>
   </div>
-
-  <dialog class="modal today-picker-modal" id="todayPickerDialog">
-    <div class="today-picker-toolbar">
-      <span class="today-picker-hint">挑今天要精听的内容</span>
-      <button class="round-close today-picker-close" id="closeTodayPickerButton" type="button" aria-label="关闭">
-        <svg><use href="#icon-close"></use></svg>
-      </button>
-    </div>
-    <div class="today-picker-list" id="todayPickerList"></div>
-    <div class="today-picker-foot">
-      <span>只保存在当前设备，每天自动清空</span>
-      <span id="todayPickerCount">今日已选 0 项</span>
-    </div>
-  </dialog>
-
-  <dialog class="modal today-confirm-modal" id="todayConfirmDialog">
-    <p class="today-confirm-copy">把当前播放的<br><strong id="todayConfirmTitle">—</strong><br>加入今日精听？</p>
-    <div class="today-confirm-actions">
-      <button class="today-confirm-button" type="button" id="cancelTodayConfirmButton">取消</button>
-      <button class="today-confirm-button is-primary" type="button" id="acceptTodayConfirmButton">加入今日</button>
-    </div>
-  </dialog>
 
   <dialog class="modal stats-modal" id="statsDialog">
     <div class="modal-head">
@@ -340,8 +311,8 @@
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <audio id="audio" preload="auto" playsinline></audio>
 
-  <script src="songs.js?v=153"></script>
-  <script src="checkin-songs.js?v=153"></script>
-  <script src="app.js?v=153"></script>
+  <script src="songs.js?v=145"></script>
+  <script src="checkin-songs.js?v=145"></script>
+  <script src="app.js?v=145"></script>
 </body>
 </html>
