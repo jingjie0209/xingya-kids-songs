@@ -1305,13 +1305,9 @@
   let userPaused = false;              // [PATCH] true only when the user tapped pause
   let resumeCheckTimer = null;         // [PATCH] watchdog for stalled playback
 
-  function prepareAudioSource(song, preservePosition = false) {
-    const oldPosition = preservePosition ? audio.currentTime : 0;
-    const token = ++loadingToken;
-    loadingSongId = song.id;
-    // Do not tear down the old element while the user can still hear it.
-    // Setting preload=auto lets Safari start buffering immediately; metadata
-    // usually arrives before playback is invoked, keeping the click instant.
+  // [PATCH v147] Map a song to its object path inside Tencent COS. Shared by
+  // the player and the next-track preloader so both request the same URL.
+  function cosFileFor(song) {
     const bundled = song.file.startsWith('media/');
     let originalFile = bundled
       ? song.file.replace(/^media\//, '').replace(/\.m4a$/i, '.mp3')
@@ -1320,6 +1316,18 @@
     if (originalFile.startsWith('audio/peppa-1/')) {
       originalFile = originalFile.replace(/^audio\/peppa-1\//, 'audio/peppa/peppa-1/');
     }
+    return originalFile;
+  }
+
+  function prepareAudioSource(song, preservePosition = false) {
+    const oldPosition = preservePosition ? audio.currentTime : 0;
+    const token = ++loadingToken;
+    loadingSongId = song.id;
+    // Do not tear down the old element while the user can still hear it.
+    // Setting preload=auto lets Safari start buffering immediately; metadata
+    // usually arrives before playback is invoked, keeping the click instant.
+    const bundled = song.file.startsWith('media/');
+    const originalFile = cosFileFor(song);
     const siteSource = bundled ? new URL(song.file, window.location.href).href : null;
     // Newly supplied nursery tracks are not in COS yet; use their same-site copy
     // first to avoid a failed cloud request before playback.
@@ -1344,6 +1352,63 @@
       }
     };
     audio.addEventListener('loadedmetadata', restore, { once: true });
+  }
+
+  // [PATCH v147] Next-track preload. A detached audio element warms the browser
+  // cache for the upcoming song while the current one plays, so tapping "next"
+  // or auto-advancing skips the fresh TLS + COS TTFB wait.
+  const preloadAudio = new Audio();
+  preloadAudio.preload = 'auto';
+  preloadAudio.muted = true;
+  let preloadTimer = null;
+  let preloadedSrc = '';
+
+  function nextUpSongId() {
+    if (mode === 'repeat') return null;      // the buffered current song loops
+    const queue = playbackSongs();
+    if (!queue.length) return null;
+    if (mode === 'shuffle') {
+      // Only the head of the shuffle queue is predictable; drawing here would
+      // consume the random order ahead of time.
+      const upcoming = shuffleQueue[0];
+      return upcoming && upcoming !== currentSongId && songById.has(upcoming) ? upcoming : null;
+    }
+    const index = currentIndex();
+    const nextId = queue[index < 0 ? 0 : (index + 1) % queue.length]?.id;
+    return nextId && nextId !== currentSongId ? nextId : null;
+  }
+
+  function cancelPreload() {
+    if (!preloadedSrc) return;
+    preloadedSrc = '';
+    preloadAudio.removeAttribute('src');
+    try { preloadAudio.load(); } catch (error) { /* ignore */ }
+  }
+
+  function preloadNextTrack() {
+    const nextId = nextUpSongId();
+    const nextSong = nextId ? songById.get(nextId) : null;
+    if (!nextSong) { cancelPreload(); return; }
+    // Never compete with the current song on data-saver or 2G connections.
+    const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    if (connection && (connection.saveData || /(^|-)2g$/.test(connection.effectiveType || ''))) {
+      cancelPreload();
+      return;
+    }
+    const src = COS_AUDIO_BASE + cosFileFor(nextSong);
+    if (!src || src === preloadedSrc) return;
+    if (src === (audio.currentSrc || audio.src)) return;
+    preloadedSrc = src;
+    preloadAudio.src = src;
+    try { preloadAudio.load(); } catch (error) { /* ignore */ }
+  }
+
+  function schedulePreload(delay = 1800) {
+    if (preloadTimer) window.clearTimeout(preloadTimer);
+    preloadTimer = window.setTimeout(() => {
+      preloadTimer = null;
+      preloadNextTrack();
+    }, delay);
   }
 
   function loadSong(id, options = {}) {
@@ -1498,6 +1563,8 @@
       checkinWeekLoop = false;
       activeCheckinWeek = null;
       flushPlayTime();
+      wantsPlayback = false;             // [PATCH v147] explicit stop, not an interruption
+      userPaused = true;
       audio.pause();
       updateWeekPlayButtons();
       showToast(`已停止第 ${weekNumber} 周循环`);
@@ -1557,6 +1624,10 @@
     // unless the user explicitly paused, so auto-resume can bring it back.
     if (!audio.ended && userPaused) wantsPlayback = false;
     updateAfterPause();
+    // [PATCH v147] System interruptions (phone call, audio focus loss, another
+    // app taking over) only fire "pause" - never waiting/stalled - so start the
+    // resume watchdog here too, otherwise playback stays paused for good.
+    if (wantsPlayback && !userPaused && !audio.ended) scheduleResumeCheck();
   });
   audio.addEventListener('seeking', () => {
     flushPlayTime();
@@ -1576,17 +1647,19 @@
   }
   function scheduleResumeCheck() {
     if (resumeCheckTimer) return;
+    let attempts = 0;
     resumeCheckTimer = window.setInterval(() => {
-      if (!wantsPlayback || userPaused || !audio.paused || audio.ended) {
+      attempts += 1;
+      // Give up after ~60s of unsuccessful retries (e.g. a long call or a dead
+      // network) instead of fighting the system forever.
+      if (!wantsPlayback || userPaused || !audio.paused || audio.ended || attempts > 60) {
         window.clearInterval(resumeCheckTimer);
         resumeCheckTimer = null;
         return;
       }
-      if (audio.readyState >= 2) {
-        autoResumeIfWanted();
-        window.clearInterval(resumeCheckTimer);
-        resumeCheckTimer = null;
-      }
+      // Keep probing until playback really resumes: "playing" clears the timer.
+      // During an interruption play() can reject, so the next tick retries.
+      if (audio.readyState >= 2) autoResumeIfWanted();
     }, 1000);
   }
   audio.addEventListener('waiting', () => {
@@ -1603,6 +1676,7 @@
   audio.addEventListener('playing', () => {               // [PATCH] clear watchdog once actually playing
     userPaused = false;
     if (resumeCheckTimer) { window.clearInterval(resumeCheckTimer); resumeCheckTimer = null; }
+    schedulePreload();                                    // [PATCH v147] warm the next track
   });
   document.addEventListener('visibilitychange', () => {   // [PATCH] resume on returning to the tab
     if (!document.hidden) autoResumeIfWanted();
@@ -1830,8 +1904,18 @@
 
   if ('mediaSession' in navigator) {
     const handlers = {
-      play: () => audio.play().catch(() => {}),
-      pause: () => audio.pause(),
+      play: () => {
+        wantsPlayback = true;
+        userPaused = false;
+        audio.play().catch(() => {});
+      },
+      pause: () => {
+        // [PATCH v147] Lock-screen/headset pause is a real user pause: do not
+        // let the interruption watchdog or visibility resume undo it.
+        wantsPlayback = false;
+        userPaused = true;
+        audio.pause();
+      },
       previoustrack: previousTrack,
       nexttrack: () => nextTrack({ silent: true }),
       seekto: (details) => {
