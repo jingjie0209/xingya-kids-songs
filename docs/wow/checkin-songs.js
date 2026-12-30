@@ -705,10 +705,16 @@ window.SSS_CHECKIN_PLAN_WEEKS = [
     "theme": "丛林探险：动物认知",
     "songs": [
       {
-        "sourceId": "plan-w15-01",
+        "sourceId": "plan-w16-01",
         "title": "Walking In The Jungle",
         "no": 1,
         "songId": "checkin-walking-in-the-jungle"
+      },
+      {
+        "sourceId": "plan-w16-02",
+        "title": "Let's Go To The Zoo",
+        "no": 2,
+        "songId": "lets-go-to-the-zoo"
       }
     ]
   },
